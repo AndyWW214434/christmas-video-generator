@@ -290,6 +290,7 @@ body.idle .makeown{opacity:0}
     <section>
       <h3>Music</h3>
       <label class="f"><span>Background music</span><select class="in" data-k="music" id="musicSel">
+        <option value="snowlight">Snowlight · original 80s synth-pop</option>
         <option value="jingle">Music box · Jingle Bells</option>
         <option value="silent">Music box · Silent Night</option>
         <option value="custom">My own music…</option>
@@ -297,6 +298,7 @@ body.idle .makeown{opacity:0}
       </select></label>
       <input type="file" id="musicIn" accept="audio/mpeg,audio/mp3,audio/wav,audio/ogg,audio/aac,audio/mp4,audio/x-m4a,.mp3,.wav,.ogg,.m4a" hidden>
       <p class="hint" id="musicName"></p>
+      <p class="hint" style="margin-top:4px">“Snowlight” was written for this page, so it’s free to share anywhere. The carols are public domain.</p>
     </section>
 
     <section>
@@ -436,7 +438,7 @@ const DEFAULTS = {
   theme: 'frost', leafA: THEMES.frost.leafA, leafB: THEMES.frost.leafB, star: THEMES.frost.star, bg: THEMES.frost.bg,
   lightsStyle: 'theme', particles: 24000, height: 1, width: 0.86, lights: 300, ornaments: 0, photoSize: 1, snow: 1400, spin: 0.16, glow: 1, bloom: 1,
   ribbon: true, ribbonTurns: 4.5, topper: 'snowflake', intro: 'comet', codeBg: false, bundleHands: false,
-  music: 'jingle', musicData: null, musicName: '',
+  music: 'snowlight', musicVer: 2, musicData: null, musicName: '',
 };
 // settings saved by an older version: keep their photos, words and music, take the new look
 const CONTENT_KEYS = ['to', 'from', 'title', 'particleText', 'font', 'signoff', 'message', 'photos', 'music', 'musicData', 'musicName', 'bundleHands'];
@@ -2546,6 +2548,7 @@ function drawCamPreview() {
 //  Music box (WebAudio) — public-domain carols, synthesised
 // ============================================================
 const SONGS = {
+  snowlight: { bpm: 110, bar: 4, pop: true }, // the original synth-pop song below
   jingle: { bpm: 132, bar: 4, roots: [48, 48, 48, 48, 53, 48, 50, 43, 48, 48, 48, 48, 53, 48, 43, 48], notes: [
     64, 1, 64, 1, 64, 2, 64, 1, 64, 1, 64, 2, 64, 1, 67, 1, 60, 1.5, 62, 0.5, 64, 4,
     65, 1, 65, 1, 65, 1.5, 65, 0.5, 65, 1, 64, 1, 64, 1, 64, 0.5, 64, 0.5, 64, 1, 62, 1, 62, 1, 64, 1, 62, 2, 67, 2,
@@ -2589,6 +2592,187 @@ function tine(time, midi, vel, decay) {
   const o2 = ctx.createOscillator(); o2.type = 'sine'; o2.frequency.value = f * 4.01; o2.connect(g2); g2.connect(audio.bus);
   o1.start(time); o2.start(time); o1.stop(time + decay + 0.05); o2.stop(time + decay + 0.05);
 }
+// ============================================================
+//  "Snowlight": an original synth-pop Christmas song, written for this page
+//  (melody, chords and arrangement are all new, so it's free to share anywhere).
+//  F major, 110 BPM: drum machine, sleigh bells, octave-bouncing synth bass, warm
+//  pads, an FM electric piano, bells and a synth lead that doubles the chorus.
+//  Intro (once) → verse → chorus → bell hook, then round again from the verse.
+// ============================================================
+const POP = (() => {
+  const CH = {
+    F: { root: 41, pad: [53, 57, 60, 67], arp: [65, 69, 72, 77] },
+    C: { root: 36, pad: [52, 55, 60, 64], arp: [64, 67, 72, 76] },
+    Dm: { root: 38, pad: [50, 57, 60, 65], arp: [62, 65, 69, 74] },
+    Bb: { root: 34, pad: [50, 53, 58, 60], arp: [62, 65, 70, 74] },
+  };
+  const _ = 0; // a rest; every bar is [midi, beats, midi, beats, …] and adds up to 4 beats
+  const hook = [
+    [72, .5, 69, .5, 72, .5, 77, 1, 76, .5, 72, 1], [76, .5, 74, .5, 72, .5, 67, 1.5, _, 1],
+    [74, .5, 72, .5, 69, .5, 74, 1, 72, .5, 69, 1], [70, .5, 72, .5, 74, .5, 72, 1.5, _, 1]];
+  const verse = [
+    [_, 1, 69, .5, 69, .5, 69, .5, 67, .5, 65, .5, 67, .5], [69, 1.5, 67, .5, 64, 1, _, 1],
+    [_, 1, 65, .5, 67, .5, 69, .5, 72, .5, 74, .5, 72, .5], [69, 1.5, 67, .5, 65, 1, _, 1],
+    [_, 1, 69, .5, 69, .5, 72, .5, 69, .5, 67, .5, 65, .5], [67, 1.5, 69, .5, 67, 1, _, 1],
+    [65, .5, 67, .5, 69, 1, 70, .5, 69, .5, 67, 1], [65, 1, 67, 3]];
+  const chorus = [
+    [74, 1, 74, .5, 72, .5, 74, 1, 77, 1], [74, 1.5, 72, .5, 70, 1, 69, 1],
+    [72, 1.5, 69, .5, 65, 1, 69, 1], [67, 3, _, 1],
+    [74, 1, 74, .5, 76, .5, 77, 1, 79, 1], [77, 1.5, 74, .5, 72, 1, 70, 1],
+    [69, 1, 72, 1, 77, 1, 76, 1], [76, 1, 74, 1, 72, 2]];
+  const secs = [ // name, chords, melody, drums (0 none, 1 verse groove, 2 full)
+    ['intro', ['F', 'C', 'Dm', 'Bb'], hook, 0],
+    ['verse', ['F', 'C', 'Dm', 'Bb', 'F', 'C', 'Dm', 'Bb'], verse, 1],
+    ['chorus', ['Dm', 'Bb', 'F', 'C', 'Dm', 'Bb', 'F', 'C'], chorus, 2],
+    ['hook', ['F', 'C', 'Dm', 'Bb'], hook, 2],
+  ];
+  const bars = [];
+  for (const [sec, chords, mel, drums] of secs) chords.forEach((c, i) => {
+    const notes = [], m = mel[i];
+    let at = 0;
+    for (let k = 0; k < m.length; k += 2) { if (m[k]) notes.push([m[k], Math.round(at * 4), m[k + 1]]); at += m[k + 1]; }
+    bars.push({ sec, chord: CH[c], notes, drums, first: i === 0 });
+  });
+  return { bars, loop: 4 };
+})();
+const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
+function envAD(g, t, peak, a, d) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); }
+// each play gets its own dry and reverb buses, so stopping fades out everything already scheduled
+function popStart() {
+  const c = audio.ctx;
+  if (!audio.verb || audio.verb.context !== c) {
+    const len = (c.sampleRate * 2.2) | 0, ir = c.createBuffer(2, len, c.sampleRate);
+    for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3); }
+    audio.verb = c.createConvolver(); audio.verb.buffer = ir; audio.verb.connect(audio.master);
+  }
+  audio.popDry = c.createGain(); audio.popDry.gain.value = 0.5; audio.popDry.connect(audio.master);
+  audio.popWet = c.createGain(); audio.popWet.gain.value = 0.42; audio.popWet.connect(audio.verb);
+  audio.bar = 0; audio.step = 0; audio.next = c.currentTime + 0.12;
+}
+function popVoice(amp, wet) {
+  const c = audio.ctx, g = c.createGain(); g.gain.value = amp;
+  g.connect(audio.popDry);
+  if (wet) { const s = c.createGain(); s.gain.value = wet; g.connect(s); s.connect(audio.popWet); }
+  return g;
+}
+function popNoise(t, len, type, freq, q, decay, out) {
+  const c = audio.ctx, n = sfx.src(), f = c.createBiquadFilter(); f.type = type; f.frequency.value = freq; if (q) f.Q.value = q;
+  const g = c.createGain(); envAD(g, t, 1, 0.002, decay);
+  n.connect(f); f.connect(g); g.connect(out); n.start(t, Math.random() * 1.5); n.stop(t + len);
+}
+// a DX-style electric piano: a 1:1 FM pair whose brightness fades, plus a glassy tine at the attack
+function popKeys(t, m, dur, vel = 1) {
+  const c = audio.ctx, f = mtof(m), out = popVoice(0.13 * vel, 0.3), len = Math.min(3, dur * 1.1 + 0.5);
+  const car = c.createOscillator(); car.frequency.value = f;
+  const mod = c.createOscillator(); mod.frequency.value = f;
+  const idx = c.createGain(); idx.gain.setValueAtTime(f * 2.2, t); idx.gain.exponentialRampToValueAtTime(f * 0.2, t + 0.9);
+  mod.connect(idx); idx.connect(car.frequency);
+  const g = c.createGain(); envAD(g, t, 1, 0.005, len); car.connect(g); g.connect(out);
+  const tn = c.createOscillator(); tn.frequency.value = f * 4;
+  const tg = c.createGain(); envAD(tg, t, 0.18, 0.002, 0.25); tn.connect(tg); tg.connect(out);
+  for (const o of [car, mod, tn]) { o.start(t); o.stop(t + len + 0.05); }
+}
+// FM bells (3.5 : 1) for the hook
+function popBell(t, m, dur) {
+  const c = audio.ctx, f = mtof(m), out = popVoice(0.07, 0.5), len = Math.min(2.4, dur + 1.2);
+  const car = c.createOscillator(); car.frequency.value = f;
+  const mod = c.createOscillator(); mod.frequency.value = f * 3.5;
+  const idx = c.createGain(); idx.gain.setValueAtTime(f * 1.6, t); idx.gain.exponentialRampToValueAtTime(f * 0.05, t + len);
+  mod.connect(idx); idx.connect(car.frequency);
+  const g = c.createGain(); envAD(g, t, 1, 0.003, len); car.connect(g); g.connect(out);
+  car.start(t); mod.start(t); car.stop(t + len + 0.05); mod.stop(t + len + 0.05);
+}
+// a soft square + saw lead with delayed vibrato, doubling the chorus
+function popLead(t, m, dur) {
+  const c = audio.ctx, f = mtof(m), out = popVoice(0.045, 0.45), len = dur * 0.95;
+  const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2200;
+  const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(1, t + 0.03); g.gain.setValueAtTime(1, t + len); g.gain.linearRampToValueAtTime(0.0001, t + len + 0.18);
+  const lfo = c.createOscillator(); lfo.frequency.value = 5.5;
+  const ld = c.createGain(); ld.gain.setValueAtTime(0, t); ld.gain.linearRampToValueAtTime(f * 0.006, t + 0.4); lfo.connect(ld);
+  for (const [type, det] of [['square', -6], ['sawtooth', 6]]) {
+    const o = c.createOscillator(); o.type = type; o.frequency.value = f; o.detune.value = det;
+    ld.connect(o.frequency); o.connect(lp); o.start(t); o.stop(t + len + 0.25);
+  }
+  lp.connect(g); g.connect(out); lfo.start(t); lfo.stop(t + len + 0.25);
+}
+// warm pads: two detuned saws per note through a filter that slowly opens and closes over the bar
+function popPad(t, notes, dur) {
+  const c = audio.ctx, out = popVoice(0.05, 0.6), lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 0.6;
+  lp.frequency.setValueAtTime(700, t); lp.frequency.linearRampToValueAtTime(1500, t + dur * 0.5); lp.frequency.linearRampToValueAtTime(900, t + dur);
+  const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(1, t + 0.35); g.gain.setValueAtTime(1, t + dur - 0.05); g.gain.linearRampToValueAtTime(0.0001, t + dur + 0.45);
+  lp.connect(g); g.connect(out);
+  for (const m of notes) for (const det of [-8, 8]) {
+    const o = c.createOscillator(); o.type = 'sawtooth'; o.frequency.value = mtof(m); o.detune.value = det;
+    o.connect(lp); o.start(t); o.stop(t + dur + 0.5);
+  }
+}
+function popBass(t, m, dur) {
+  const c = audio.ctx, out = popVoice(0.2, 0), lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 4;
+  lp.frequency.setValueAtTime(1600, t); lp.frequency.exponentialRampToValueAtTime(260, t + 0.18);
+  const g = c.createGain(); envAD(g, t, 1, 0.005, dur);
+  const o = c.createOscillator(); o.type = 'sawtooth'; o.frequency.value = mtof(m);
+  const s = c.createOscillator(); s.type = 'square'; s.frequency.value = mtof(m - 12);
+  const sg = c.createGain(); sg.gain.value = 0.5;
+  o.connect(lp); s.connect(sg); sg.connect(lp); lp.connect(g); g.connect(out);
+  o.start(t); s.start(t); o.stop(t + dur + 0.05); s.stop(t + dur + 0.05);
+}
+function popArp(t, m) {
+  const c = audio.ctx, out = popVoice(0.035, 0.4), o = c.createOscillator(); o.type = 'square'; o.frequency.value = mtof(m);
+  const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2600;
+  const g = c.createGain(); envAD(g, t, 1, 0.003, 0.13);
+  o.connect(lp); lp.connect(g); g.connect(out); o.start(t); o.stop(t + 0.18);
+}
+function popKick(t) {
+  const c = audio.ctx, out = popVoice(0.7, 0), o = c.createOscillator();
+  o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.14);
+  const g = c.createGain(); envAD(g, t, 1, 0.003, 0.38); o.connect(g); g.connect(out); o.start(t); o.stop(t + 0.45);
+}
+// a big 80s snare: noise and a tuned body, with lots of reverb
+function popSnare(t) {
+  const c = audio.ctx, out = popVoice(0.3, 0.9);
+  popNoise(t, 0.3, 'bandpass', 1900, 0.8, 0.22, out);
+  const o = c.createOscillator(); o.type = 'triangle'; o.frequency.setValueAtTime(220, t); o.frequency.exponentialRampToValueAtTime(160, t + 0.08);
+  const g = c.createGain(); envAD(g, t, 0.6, 0.002, 0.12); o.connect(g); g.connect(out); o.start(t); o.stop(t + 0.2);
+}
+function popHat(t, open, amp) { popNoise(t, open ? 0.3 : 0.06, 'highpass', open ? 7000 : 8500, 0, open ? 0.22 : 0.035, popVoice(amp, 0.1)); }
+// sleigh bells: a hiss of tiny jingles
+function popBells(t, amp) {
+  const c = audio.ctx, out = popVoice(amp, 0.25);
+  popNoise(t, 0.12, 'bandpass', 9500, 2.5, 0.09, out);
+  for (let i = 0; i < 3; i++) {
+    const tt = t + Math.random() * 0.02, o = c.createOscillator(); o.frequency.value = 4800 + Math.random() * 3200;
+    const g = c.createGain(); envAD(g, tt, 0.25, 0.001, 0.05); o.connect(g); g.connect(out); o.start(tt); o.stop(tt + 0.07);
+  }
+}
+function popCrash(t) { popNoise(t, 2.0, 'highpass', 4500, 0, 1.7, popVoice(0.07, 0.4)); }
+// schedules every sixteenth up to `horizon` (a long look-ahead: a stop fades the buses, so nothing lingers)
+function popScheduler(horizon) {
+  const c = audio.ctx;
+  if (!c || !audio.song || !audio.song.pop || !audio.popDry) return;
+  const s16 = 60 / audio.song.bpm / 4, end = horizon ?? c.currentTime + 1.2;
+  while (audio.next < end) {
+    const bar = POP.bars[audio.bar], st = audio.step, t = audio.next, ch = bar.chord;
+    if (st === 0) popPad(t, ch.pad, s16 * 16);
+    for (const [m, at, dur] of bar.notes) if (at === st) {
+      const len = dur * s16 * 4;
+      if (bar.sec === 'intro' || bar.sec === 'hook') popBell(t, m + 12, len);
+      if (bar.sec !== 'intro') popKeys(t, m, len, bar.sec === 'hook' ? 0.6 : 1);
+      if (bar.sec === 'chorus') popLead(t, m, len);
+    }
+    if (bar.drums) {
+      if (st % 2 === 0) popBass(t, ch.root + (st % 4 === 2 ? 12 : 0), s16 * 1.7);
+      if (st === 0 || st === 8 || (bar.drums === 2 && st === 10)) popKick(t);
+      if (st === 4 || st === 12) popSnare(t);
+      if (st % 2 === 0) popHat(t, false, st % 4 === 2 ? 0.06 : 0.035);
+      if (bar.drums === 2 && st % 4 === 2) popHat(t, true, 0.035);
+      if (bar.first && st === 0) popCrash(t);
+    }
+    if (bar.drums === 2 || st % 2 === 0) popBells(t, (st % 4 === 0 ? 0.07 : 0.04) * (bar.drums ? 1 : 0.7));
+    if (bar.sec !== 'verse') popArp(t, ch.arp[[0, 1, 2, 3, 2, 1, 2, 3][st % 8]] + 12);
+    if (++audio.step >= 16) { audio.step = 0; if (++audio.bar >= POP.bars.length) audio.bar = POP.loop; }
+    audio.next += s16;
+  }
+}
 function scheduler() {
   const ctx = audio.ctx, sg = audio.song;
   if (!ctx || !sg) return;
@@ -2624,7 +2808,8 @@ function playMusic(restart) {
     audio.el.play().catch(() => {});
     return;
   }
-  audio.song = SONGS[cfg.music] || SONGS.jingle;
+  audio.song = SONGS[cfg.music] || SONGS.snowlight;
+  if (audio.song.pop) { popStart(); audio.timer = setInterval(() => popScheduler(), 100); popScheduler(); return; }
   audio.idx = 0; audio.beat = 0; audio.next = ctx.currentTime + 0.15;
   audio.timer = setInterval(scheduler, 80); scheduler();
 }
@@ -2632,6 +2817,14 @@ function stopMusic() {
   audio.playing = false;
   clearInterval(audio.timer); audio.timer = 0; audio.song = null;
   if (audio.el) audio.el.pause();
+  if (audio.popDry) { // fade out what the synth-pop song already scheduled
+    const now = audio.ctx.currentTime;
+    for (const n of [audio.popDry, audio.popWet]) {
+      n.gain.cancelScheduledValues(now); n.gain.setValueAtTime(n.gain.value, now); n.gain.linearRampToValueAtTime(0, now + 0.25);
+      setTimeout(() => n.disconnect(), 4000);
+    }
+    audio.popDry = audio.popWet = null;
+  }
 }
 function setMuted(m) {
   app.muted = m;
@@ -2775,7 +2968,7 @@ function startFilm(kind, opt = {}) {
   const to = cfg.to.trim(), from = cfg.from.trim();
   const nPhotos = short ? 0 : Math.min(2, textures.length);
   // cut to the music: every hit after the bang lands on a beat
-  const song = cfg.music === 'custom' || cfg.music === 'none' ? null : SONGS[cfg.music] || SONGS.jingle;
+  const song = cfg.music === 'custom' || cfg.music === 'none' ? null : SONGS[cfg.music] || SONGS.snowlight;
   // no built-in song: cut to cfg.filmBpm, so music added later in a video app (e.g. 107 BPM) lines up
   const B = song ? 60 / song.bpm : 60 / (+cfg.filmBpm || 120);
   const snap = (s) => Math.max(1, Math.round(s / B)) * B;
@@ -3359,7 +3552,7 @@ function paintFlow() {
 // ============================================================
 let last = performance.now();
 // small console API for tinkering: __tree.setShape('heart'), __tree.cfg …
-window.__tree = { app, hands, get cfg() { return cfg; }, setShape, focusNext, releaseFocus, buildGiftHTML: (withHands) => buildGiftHTML(withHands), enterPlay, enterEdit, startHands, startFilm, endFilm, fx };
+window.__tree = { app, hands, audio, POP, popStart, popScheduler, get cfg() { return cfg; }, setShape, focusNext, releaseFocus, buildGiftHTML: (withHands) => buildGiftHTML(withHands), enterPlay, enterEdit, startHands, startFilm, endFilm, fx };
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   // adaptive resolution if the machine struggles
@@ -3494,7 +3687,7 @@ function showMusicName() {
 }
 $('#musicIn').addEventListener('change', (e) => {
   const f = e.target.files[0]; e.target.value = '';
-  if (!f) { if (!cfg.musicData) { cfg.music = 'jingle'; $('#musicSel').value = 'jingle'; showMusicName(); } return; }
+  if (!f) { if (!cfg.musicData) { cfg.music = DEFAULTS.music; $('#musicSel').value = DEFAULTS.music; showMusicName(); } return; }
   if (f.size > 12 * 1048576) { toast('That music file is too big. Please pick one under 12 MB.'); return; }
   const r = new FileReader();
   r.onload = () => { cfg.musicData = r.result; cfg.musicName = f.name; cfg.music = 'custom'; $('#musicSel').value = 'custom'; showMusicName(); saveSoon(); if (audio.playing) playMusic(true); };
@@ -3507,7 +3700,7 @@ $('#musicName').addEventListener('click', (e) => { if (e.target.closest('#musicP
 $('#resetBtn').addEventListener('click', () => {
   const keep = { photos: cfg.photos, to: cfg.to, from: cfg.from, message: cfg.message, particleText: cfg.particleText, musicData: cfg.musicData, musicName: cfg.musicName };
   cfg = Object.assign(structuredClone(DEFAULTS), keep);
-  if (!cfg.musicData) cfg.music = 'jingle';
+  if (!cfg.musicData) cfg.music = DEFAULTS.music;
   syncInputs(); buildShape(); buildSnow(); buildTextures(); saveSoon();
   toast('Tree style reset (your photos and words are kept)');
 });
@@ -3665,7 +3858,10 @@ async function boot() {
   if (GIFT) {
     cfg = Object.assign(structuredClone(DEFAULTS), GIFT);
   } else {
-    try { const saved = await store.get('cfg'); if (saved) cfg = Object.assign(structuredClone(DEFAULTS), saved.styleVer === DEFAULTS.styleVer ? saved : keepContent(saved)); } catch (e) { /* first visit */ }
+    try { const saved = await store.get('cfg'); if (saved) {
+      cfg = Object.assign(structuredClone(DEFAULTS), saved.styleVer === DEFAULTS.styleVer ? saved : keepContent(saved));
+      if (saved.musicVer !== DEFAULTS.musicVer && (!saved.music || saved.music === 'jingle')) cfg.music = DEFAULTS.music; // the old default becomes the new song
+    } } catch (e) { /* first visit */ }
   }
   if (!FONTS[cfg.font]) cfg.font = 'script';
   bindInputs(); syncInputs();
