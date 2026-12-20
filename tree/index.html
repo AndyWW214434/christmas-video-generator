@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Starlight Tree · A Gesture-Controlled Christmas Gift</title>
-<meta name="description" content="Add their photos and your message, then send a glowing 3D particle Christmas tree they control with hand gestures. Record it as a video or export it as a gift.">
+<meta name="description" content="Add their photos and your message, then send a glowing 3D particle Christmas tree they control with hand gestures. It opens with a warp through space, then the tree is theirs to play with.">
 <meta property="og:title" content="Starlight Tree · A Gesture-Controlled Christmas Gift">
 <meta property="og:description" content="A glowing particle Christmas tree with your photos and message. Wave a hand to burst it into a galaxy, spell your words and open the card.">
 <meta name="theme-color" content="#05070c">
@@ -150,17 +150,6 @@ body.idle .makeown{opacity:0}
 .gesture-tip.show{opacity:1;transform:translate(-50%,0)}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:60;padding:10px 18px;border-radius:12px;background:rgba(20,22,30,.94);border:1px solid var(--line);color:var(--ink);font-size:14px;max-width:min(92vw,520px);text-align:center;opacity:0;transition:opacity .3s;pointer-events:none}
 .toast.show{opacity:1}
-.recpop{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:40;width:min(92vw,400px);padding:16px;border-radius:16px;background:rgba(12,14,20,.95);border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.5)}
-.recpop h4{margin:0 0 10px;font:600 15px/1.3 var(--sans);color:var(--gold2)}
-.recpop .choice{display:block;width:100%;text-align:left;padding:12px 14px;margin-top:8px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);min-height:56px}
-.recpop .choice:hover{border-color:var(--gold);background:rgba(243,201,114,.08)}
-.recpop .choice b{display:block;font-size:14.5px;color:var(--ink);font-weight:600}
-.recpop .choice span{font-size:12.5px;color:var(--muted)}
-.recpop .choice.main{border-color:rgba(243,201,114,.55);background:rgba(243,201,114,.1);margin-top:0}
-.recpop .choice.film{border-color:rgba(255,140,120,.5);background:linear-gradient(120deg,rgba(255,120,90,.12),rgba(243,201,114,.08))}
-body.filming .playbar,body.filming .legend,body.filming .makeown,body.filming .cambox{opacity:0!important;pointer-events:none;transition:opacity .5s}
-.recpop .sub{font-size:12px;color:var(--dim);margin:16px 0 8px}
-.countdown{position:fixed;inset:0;display:grid;place-items:center;z-index:50;font:300 160px/1 var(--serif);color:var(--gold2);text-shadow:0 0 40px rgba(243,201,114,.8);pointer-events:none}
 .modal{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:rgba(2,3,6,.72);backdrop-filter:blur(6px);padding:16px}
 .modal-card{width:min(94vw,760px);max-height:94vh;overflow:auto;padding:20px;border-radius:18px;background:#0d1017;border:1px solid var(--line)}
 .modal-card h4{margin:0 0 12px;font:600 18px/1.3 var(--serif);color:var(--gold2)}
@@ -226,7 +215,7 @@ body.filming .playbar,body.filming .legend,body.filming .makeown,body.filming .c
 <aside class="panel" id="panel" aria-label="Customize your tree">
   <div class="panel-head">
     <div class="brand"><span class="logo">✦</span>Starlight Tree</div>
-    <p class="lede">Add their photos, write your wishes, and grow a glowing 3D tree that listens to your hands. Send it as a gift they can play with, or record a video.</p>
+    <p class="lede">Add their photos, write your wishes, and grow a glowing 3D tree that listens to your hands. Then send it as a gift they can play with.</p>
     <a class="back" href="../">← Christmas Video Maker</a>
   </div>
   <div class="panel-body">
@@ -300,11 +289,8 @@ body.filming .playbar,body.filming .legend,body.filming .makeown,body.filming .c
 
     <section>
       <h3>Export</h3>
-      <p class="hint" style="margin:0 0 10px">Best: export the <b style="color:var(--gold2)">gesture gift</b>. It's one web page: they open it in Chrome or Edge on a computer and control the tree with their hands. Or record a video (pick its shape below).</p>
-      <div class="seg" id="fmtSeg"><button type="button" data-fmt="landscape">Landscape 16:9</button><button type="button" data-fmt="portrait">Portrait 9:16</button></div>
+      <p class="hint" style="margin:0 0 10px">Your gift is <b style="color:var(--gold2)">one web page</b>. Send the file; they open it in Chrome or Edge on a computer, watch a light warp through space and become your tree, then play with it using their hands.</p>
       <label class="check"><input type="checkbox" data-k="bundleHands">Pack hand tracking into the file (works fully offline; the file is ~31 MB)</label>
-      <label class="check"><input type="checkbox" data-k="recCam">Show the camera in a corner when I record with gestures</label>
-      <p class="hint">For a short video: press Preview, then <b style="color:var(--gold2)">Export → 🎬 Cinematic</b>. It records a film with an epic opening, made for Reels and TikTok. You can also record yourself performing with gestures.</p>
     </section>
     <p style="text-align:center;margin:0"><button class="linkbtn" id="resetBtn" type="button">Reset the tree style</button></p>
   </div>
@@ -329,7 +315,7 @@ body.filming .playbar,body.filming .legend,body.filming .makeown,body.filming .c
   <div class="pb-group">
     <button class="pb" id="handsBtn" type="button" title="Turn hand gestures on or off">✋ Hands</button>
     <button class="pb" id="wandBtn" type="button" title="Magic wand for the mouse (W)">🪄</button>
-    <button class="pb rec" id="recBtn" type="button">🎁 Export</button>
+    <button class="pb rec" id="recBtn" type="button">🎁 Export gift</button>
     <button class="pb" id="muteBtn" type="button" title="Music (M)">🔊</button>
     <button class="pb" id="fullBtn" type="button" title="Full screen (F)">⛶</button>
     <button class="pb" id="editBtn" type="button">✎ Edit</button>
@@ -357,18 +343,7 @@ body.filming .playbar,body.filming .legend,body.filming .makeown,body.filming .c
   <div class="cam-status"><i id="camDot"></i><span id="camText">Hand gestures off</span></div>
 </div>
 
-<div class="recpop" id="recpop" hidden>
-  <h4>Export</h4>
-  <button class="choice main" id="giftBtn" type="button"><b>🎁 Export the gesture gift (recommended)</b><span>One web page to send. They open it, raise a hand to the camera, and the tree is theirs to play with</span></button>
-  <div class="sub">Or record a video</div>
-  <div class="seg" id="fmtSeg2"><button type="button" data-fmt="landscape">Landscape 16:9</button><button type="button" data-fmt="portrait">Portrait 9:16</button></div>
-  <button class="choice film" id="recFilm" type="button"><b>🎬 Cinematic · about 15 s (Reels, TikTok)</b><span>A meteor falls → the galaxy bursts → it spirals into a tree → the star ignites → your words → the card. Every cut lands on the beat</span></button>
-  <button class="choice" id="recFilmLong" type="button"><b>🎬 Cinematic full cut · about 30 s</b><span>Adds photo close-ups, the heart and fireworks</span></button>
-  <button class="choice" id="recManual" type="button"><b>I'll perform it with gestures</b><span>Starts after a 3-second countdown. Click “Stop” when you're done</span></button>
-</div>
-
 <div class="gesture-tip" id="gtip"></div>
-<div class="countdown" id="countdown" hidden></div>
 <div class="toast" id="toast"></div>
 
 <div class="modal" id="mobileModal" hidden>
@@ -378,18 +353,6 @@ body.filming .playbar,body.filming .legend,body.filming .makeown,body.filming .c
     <p>Open this address in <b>Chrome</b> or <b>Edge</b> on your computer:</p>
     <div class="url" id="mobileUrl"></div>
     <div class="modal-actions"><button class="btn primary" id="mobileCopy" type="button">Copy link</button><button class="btn" id="mobileGo" type="button">Look around on my phone</button></div>
-  </div>
-</div>
-
-<div class="modal" id="recModal" hidden>
-  <div class="modal-card">
-    <h4>Your video is ready</h4>
-    <video id="recVideo" controls playsinline></video>
-    <p id="recInfo"></p>
-    <div class="modal-actions">
-      <a class="btn primary" id="recSave" download>Save video</a>
-      <button class="btn" id="recClose" type="button">Close</button>
-    </div>
   </div>
 </div>
 
@@ -407,7 +370,7 @@ body.filming .playbar,body.filming .legend,body.filming .makeown,body.filming .c
 // ============================================================
 //  Starlight Tree · a gesture-controlled Christmas gift
 //  One self-contained file: WebGL2 particles, MediaPipe gestures,
-//  WebAudio music box, MediaRecorder video, single-file gift export.
+//  WebAudio music box, single-file gift export.
 // ============================================================
 const PRISTINE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
 const GIFT = (() => {
@@ -458,7 +421,7 @@ const DEFAULTS = {
   photos: [],
   theme: 'emerald', leafA: THEMES.emerald.leafA, leafB: THEMES.emerald.leafB, star: THEMES.emerald.star, bg: THEMES.emerald.bg,
   lightsStyle: 'theme', particles: 22000, height: 1, width: 1, lights: 380, ornaments: 110, photoSize: 1, snow: 700, spin: 0.16, glow: 1, bloom: 1, ribbon: true, codeBg: true, bundleHands: false,
-  music: 'jingle', musicData: null, musicName: '', recFormat: 'portrait', recCam: true,
+  music: 'jingle', musicData: null, musicName: '',
 };
 let cfg = structuredClone(DEFAULTS);
 const MAX_PHOTOS = 30;
@@ -1481,6 +1444,17 @@ function stepMagic(dt) {
   force.u[0] = (ndcX + projMat[8]) * (W / H) * TAN; force.u[1] = (ndcY + projMat[9]) * TAN;
   force.u[2] = 0.07; force.u[3] = force.amt;
 
+  if (fx.lead > 0.2 && app.director && app.director.film) {
+    const c = projTo(FILM_CORE, null, false);
+    if (c) {
+      const n = 1 + Math.round(3 * Math.min(1, warp.speed / 120));
+      for (let i = 0; i < n; i++) {
+        const a = Math.random() * Math.PI * 2, v = rnd(30, 90) * S;
+        spark({ x: c[0] / PR, y: c[1] / PR, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 0, max: rnd(0.5, 1.1), size: rnd(0.7, 1.8) * S,
+          col: Math.random() < 0.55 ? '#bfe9ff' : '#fff1c9', drag: -1.6, g: 0, tw: Math.random() * 10 });
+      }
+    }
+  }
   // wand: a pointing finger (or the mouse in wand mode) trails sparkles
   let tip = null;
   if (handLive && hd.wand) tip = [st.x + hd.tipX * st.w, st.y + hd.tipY * st.h];
@@ -1644,6 +1618,117 @@ function toggleWand(on = !mouse.wand) {
   $('#wandBtn').classList.toggle('on', on);
   canvas.style.cursor = on ? 'crosshair' : '';
   if (on) toast('🪄 Wand on: move the mouse over the tree to draw with sparkles (W to turn off)', 3200);
+}
+
+
+// ============================================================
+//  Warp tunnel (the film's opening): thousands of light streaks and
+//  stargate rings rushing past the camera, drawn as instanced quads in
+//  the camera's own space, all converging on one point: the core.
+// ============================================================
+const warpProg = program(`#version 300 es
+precision highp float;
+layout(location=0) in vec2 aQ;   // x: 0 at the head → 1 at the tail · y: −1…1 across
+layout(location=1) in vec4 aT;   // angle, radius, phase along the tunnel, kind+rand (≥ 2: a dash of a ring)
+layout(location=2) in vec3 aCol;
+uniform mat4 uProj;
+uniform vec2 uCenter;            // the vanishing point, in NDC
+uniform float uAspect, uPxH, uDpr;
+uniform float uTravel, uSpeed, uDepth, uR, uTwist, uRot, uAlpha, uExit;
+out vec3 vCol; out vec2 vQ;
+void main(){
+  bool ring = aT.w >= 2.0;
+  float rnd = fract(aT.w);
+  float f = fract(aT.z + uTravel/uDepth);          // 0 far away … 1 rushing past
+  float z = -uDepth*(1.0 - f) - 0.6;
+  float len = ring ? 0.3 + uSpeed*0.006 : (0.3 + uSpeed*0.05)*(0.5 + rnd);
+  len *= 1.0 + uExit*7.0;                          // the jump: everything stretches
+  float zh = min(z, -0.6), zt = zh - len;
+  float r = uR*aT.y*(1.0 + uExit*0.3);
+  float a0 = aT.x + uRot;
+  vec3 ph = vec3(cos(a0 + uTwist*zh)*r, sin(a0 + uTwist*zh)*r, zh);
+  vec3 pt = vec3(cos(a0 + uTwist*zt)*r, sin(a0 + uTwist*zt)*r, zt);
+  vec4 ch = uProj*vec4(ph, 1.0), ct = uProj*vec4(pt, 1.0);
+  vec2 nh = ch.xy/ch.w, nt = ct.xy/ct.w;
+  vec2 d = (nh - nt)*vec2(uAspect, 1.0);
+  float L = length(d);
+  vec2 dir = L > 1e-6 ? d/L : vec2(0.0, 1.0);
+  vec2 nrm = vec2(-dir.y, dir.x)/vec2(uAspect, 1.0);
+  float wpx = (ring ? 2.8 : 1.1 + 1.9*rnd)*uDpr*clamp(5.0/(-zh), 0.35, 3.2);
+  float wn = wpx/uPxH;
+  vec2 ext = dir/vec2(uAspect, 1.0)*wn;             // soft caps past both ends
+  vec2 pos = mix(nh + ext, nt - ext, aQ.x) + nrm*aQ.y*wn;
+  gl_Position = vec4(pos + uCenter, 0.0, 1.0);
+  float fog = smoothstep(0.0, 0.4, f);
+  float near = 0.55 + 0.9*smoothstep(0.55, 1.0, f);
+  float tw = ring ? 1.25 : 0.5 + 0.9*rnd;
+  vCol = aCol*fog*near*tw*uAlpha*(1.0 + uExit*1.6);
+  vQ = aQ;
+}`, `#version 300 es
+precision mediump float;
+in vec3 vCol; in vec2 vQ;
+out vec4 o;
+void main(){
+  float a = exp(-vQ.y*vQ.y*3.2)*pow(1.0 - vQ.x, 1.5);   // bright head, fading tail
+  o = vec4(vCol*a, a*0.6);
+}`);
+const WARP_D = 140, WARP_R = 2.7;
+const warp = { vao: null, buf: null, count: 0, travel: 0, speed: 0, rot: 0, exit: 0 };
+function buildWarp() {
+  const pal = [['#8fdcff', 0.3], ['#4fb8ff', 0.17], ['#b49bff', 0.15], [cfg.star, 0.14], [cfg.leafB, 0.13], ['#ffffff', 0.11]].map(([c, w]) => [hex3(c), w]);
+  const pick = () => { let r = Math.random(); for (const [c, w] of pal) { if ((r -= w) <= 0) return c; } return pal[0][0]; };
+  const T = [], C = [];
+  for (let i = 0; i < 2800; i++) {
+    const inner = Math.random() < 0.12; // a little dust down the middle, for depth
+    T.push(Math.random() * Math.PI * 2, inner ? 0.12 + Math.random() * 0.6 : 0.85 + Math.pow(Math.random(), 1.6) * 0.95, Math.random(), Math.random() * 0.999);
+    const c = pick(); C.push(...(inner ? c.map((v) => v * 0.6) : c));
+  }
+  const RINGS = 8, PER = 156, ARC = PER / 6;
+  for (let g = 0; g < RINGS; g++) {
+    const col = hex3(g % 2 ? '#7fe0ff' : cfg.star);
+    for (let j = 0; j < PER; j++) {
+      if ((j % ARC) / ARC > 0.84) continue; // six arcs with gaps, like a gate
+      T.push((j / PER) * Math.PI * 2 + g * 0.37, 1.3, (g + 0.5) / RINGS, 2 + Math.random() * 0.999);
+      C.push(...col);
+    }
+  }
+  warp.count = T.length / 4;
+  if (!warp.vao) {
+    warp.vao = gl.createVertexArray();
+    gl.bindVertexArray(warp.vao);
+    const q = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, q);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, -1, 0, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    warp.tb = gl.createBuffer(); warp.cb = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, warp.tb);
+    gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 0, 0); gl.vertexAttribDivisor(1, 1);
+    gl.bindBuffer(gl.ARRAY_BUFFER, warp.cb);
+    gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 3, gl.FLOAT, false, 0, 0); gl.vertexAttribDivisor(2, 1);
+  }
+  gl.bindVertexArray(warp.vao);
+  gl.bindBuffer(gl.ARRAY_BUFFER, warp.tb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(T), gl.STATIC_DRAW);
+  gl.bindBuffer(gl.ARRAY_BUFFER, warp.cb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(C), gl.STATIC_DRAW);
+  gl.bindVertexArray(null);
+}
+// a world point → NDC, through the current camera
+function ndcOf(p) {
+  const v = viewMat, m = projMat;
+  const x = v[0] * p[0] + v[4] * p[1] + v[8] * p[2] + v[12], y = v[1] * p[0] + v[5] * p[1] + v[9] * p[2] + v[13], z = v[2] * p[0] + v[6] * p[1] + v[10] * p[2] + v[14];
+  const cx = m[0] * x + m[4] * y + m[8] * z + m[12], cy = m[1] * x + m[5] * y + m[9] * z + m[13], cw = m[3] * x + m[7] * y + m[11] * z + m[15];
+  return cw > 0.01 ? [cx / cw, cy / cw] : [0, 0];
+}
+function drawWarp() {
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+  gl.useProgram(warpProg.p);
+  const u = warpProg.u, c = ndcOf(FILM_CORE);
+  gl.uniformMatrix4fv(u.uProj, false, perspective(W / H, 0.1, 500));
+  gl.uniform2f(u.uCenter, c[0], c[1]);
+  gl.uniform1f(u.uAspect, W / H); gl.uniform1f(u.uPxH, H / 2); gl.uniform1f(u.uDpr, PR);
+  gl.uniform1f(u.uTravel, warp.travel); gl.uniform1f(u.uSpeed, warp.speed); gl.uniform1f(u.uDepth, WARP_D);
+  gl.uniform1f(u.uR, WARP_R); gl.uniform1f(u.uTwist, 0.016); gl.uniform1f(u.uRot, warp.rot);
+  gl.uniform1f(u.uAlpha, fx.warp); gl.uniform1f(u.uExit, warp.exit);
+  gl.bindVertexArray(warp.vao);
+  gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, warp.count);
 }
 
 // ---------- per-frame simulation ----------
@@ -1815,6 +1900,9 @@ function render() {
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, flow.tex); gl.uniform1i(screenProg.u.uTex, 0);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
+
+  // the warp tunnel of the film's opening
+  if (fx.warp > 0.002 && warp.vao) drawWarp();
 
   // sky stars
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
@@ -2073,9 +2161,7 @@ function drawCard(ctx, rect, amt) {
 
 function drawOverlay(ctx, cw, ch, rect, forRecord) {
   if (!forRecord) ctx.clearRect(0, 0, cw, ch);
-  // while recording portrait, the part of the screen that gets recorded
-  const pw0 = rect.h * 9 / 16;
-  const vr = !forRecord && rec.active && rec.fmt === 'portrait' && pw0 < rect.w ? { x: rect.x + (rect.w - pw0) / 2, y: rect.y, w: pw0, h: rect.h } : rect;
+  const vr = rect;
   drawFilmUnder(ctx, vr, forRecord);
   drawMagic(ctx, vr, forRecord);
   const s = Math.min(rect.w, rect.h * 1.2) / 900;
@@ -2125,15 +2211,6 @@ function drawOverlay(ctx, cw, ch, rect, forRecord) {
   ctx.restore();
   drawFilmOver(ctx, vr, forRecord);
 
-  // show what a portrait recording will capture
-  if (!forRecord && rec.active && rec.fmt === 'portrait') {
-    const cwid = rect.h * 9 / 16;
-    if (cwid < rect.w) {
-      ctx.fillStyle = 'rgba(0,0,0,.45)';
-      ctx.fillRect(rect.x, rect.y, (rect.w - cwid) / 2, rect.h);
-      ctx.fillRect(rect.x + (rect.w + cwid) / 2, rect.y, (rect.w - cwid) / 2, rect.h);
-    }
-  }
 }
 
 // ============================================================
@@ -2449,116 +2526,13 @@ function setMuted(m) {
 }
 
 // ============================================================
-//  Recording (canvas + overlay + camera → MediaRecorder)
-// ============================================================
-const rec = { active: false, fmt: 'landscape', recorder: null, chunks: [], canvas: document.createElement('canvas'), ctx: null, start: 0, auto: false, mime: '', timer: 0, url: '' };
-rec.ctx = rec.canvas.getContext('2d');
-function pickMime() {
-  const c = ['video/mp4;codecs=avc1.640028,mp4a.40.2', 'video/mp4;codecs=avc1,mp4a', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
-  return c.find((m) => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || '';
-}
-function setCropFor(fmt) {
-  if (!fmt) { crop = { fx: 1, fy: 1 }; return; }
-  const sa = innerWidth / innerHeight, ta = fmt === 'portrait' ? 9 / 16 : 16 / 9;
-  crop = sa > ta ? { fx: ta / sa, fy: 1 } : { fx: 1, fy: sa / ta };
-}
-// film: false = the user performs with gestures; 'short' / 'full' = a scripted film
-async function startRecording(film) {
-  if (rec.active) return;
-  $('#recpop').hidden = true;
-  if (!window.MediaRecorder || !rec.canvas.captureStream) { toast('This browser can\'t record video. Please use Chrome or Edge.'); return; }
-  rec.fmt = cfg.recFormat; rec.auto = !!film;
-  $('#recpop').hidden = true;
-  rec.canvas.width = rec.fmt === 'portrait' ? 1080 : 1920;
-  rec.canvas.height = rec.fmt === 'portrait' ? 1920 : 1080;
-  setCropFor(rec.fmt);
-  ensureAudio();
-  if (film) { app.zoom = 1; startFilm(film, { record: true, hold: true }); }
-  // countdown
-  const cd = $('#countdown'); cd.hidden = false;
-  for (const n of ['3', '2', '1']) { cd.textContent = n; await new Promise((r) => setTimeout(r, 750)); }
-  cd.hidden = true;
-  rec.mime = pickMime();
-  const stream = rec.canvas.captureStream(60); // 60 fps when the machine keeps up: smoother particles
-  // music and the film's sound effects both go through the master bus
-  if (audio.dest) audio.dest.stream.getAudioTracks().forEach((tr) => stream.addTrack(tr));
-  if (!film && cfg.music !== 'none') playMusic(true);
-  rec.chunks = [];
-  try { rec.recorder = new MediaRecorder(stream, { mimeType: rec.mime || undefined, videoBitsPerSecond: 16_000_000, audioBitsPerSecond: 192_000 }); }
-  catch (e) { rec.recorder = new MediaRecorder(stream); }
-  rec.recorder.ondataavailable = (e) => { if (e.data && e.data.size) rec.chunks.push(e.data); };
-  rec.recorder.onstop = finishRecording;
-  rec.recorder.start(500);
-  rec.active = true; rec.start = performance.now();
-  if (film && app.director && app.director.film) { app.director.hold = false; app.director.t0 = app.time; }
-  const b = $('#recBtn'); b.classList.add('live');
-  rec.timer = setInterval(() => {
-    const s = Math.floor((performance.now() - rec.start) / 1000);
-    b.textContent = `■ Stop ${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
-    if (s >= 180) stopRecording();
-  }, 250);
-}
-function stopRecording() {
-  if (!rec.active) return;
-  rec.active = false;
-  if (app.director) endFilm();
-  clearInterval(rec.timer);
-  const b = $('#recBtn'); b.classList.remove('live'); b.textContent = '🎁 Export';
-  try { rec.recorder.stop(); } catch (e) { finishRecording(); }
-  setCropFor(null);
-}
-function finishRecording() {
-  const type = (rec.recorder && rec.recorder.mimeType) || rec.mime || 'video/webm';
-  const blob = new Blob(rec.chunks, { type });
-  if (rec.url) URL.revokeObjectURL(rec.url);
-  rec.url = URL.createObjectURL(blob);
-  const ext = type.includes('mp4') ? 'mp4' : 'webm';
-  $('#recVideo').src = rec.url;
-  const a = $('#recSave'); a.href = rec.url; a.download = `starlight-tree${slugName()}.${ext}`;
-  $('#recInfo').textContent = `${(blob.size / 1048576).toFixed(1)} MB · ${ext.toUpperCase()} · ${rec.fmt === 'portrait' ? 'Portrait 1080×1920' : 'Landscape 1920×1080'}` + (ext === 'webm' ? '. To post it on a phone or social app, convert it to MP4 first (e.g. with CapCut or an online converter).' : '');
-  $('#recModal').hidden = false;
-}
-function composeRecording() {
-  const c = rec.canvas, x = rec.ctx, cw = c.width, ch = c.height;
-  const st = app.stage;
-  // source rect in GL canvas pixels (cover-crop centred on the stage)
-  const sw = st.w * PR, sh = st.h * PR;
-  const ta = cw / ch;
-  let w = sw, h = sh;
-  if (sw / sh > ta) w = sh * ta; else h = sw / ta;
-  const sx = st.x * PR + (sw - w) / 2, sy = st.y * PR + (sh - h) / 2;
-  x.drawImage(canvas, sx, sy, w, h, 0, 0, cw, ch);
-  drawOverlay(x, cw, ch, { x: 0, y: 0, w: cw, h: ch }, true);
-  if (!rec.auto && cfg.recCam && hands.stream && hands.video.readyState >= 2) {
-    const pw = Math.round(Math.min(cw, ch) * 0.26), ph = Math.round(pw * 0.75), m = Math.round(pw * 0.08);
-    const px = cw - pw - m, py = ch - ph - m;
-    x.save();
-    x.beginPath(); x.roundRect ? x.roundRect(px, py, pw, ph, pw * 0.06) : x.rect(px, py, pw, ph); x.clip();
-    x.translate(px + pw, py); x.scale(-1, 1);
-    const v = hands.video, va = v.videoWidth / v.videoHeight, ra = pw / ph;
-    let vw = v.videoWidth, vh = v.videoHeight, vx = 0, vy = 0;
-    if (va > ra) { vw = vh * ra; vx = (v.videoWidth - vw) / 2; } else { vh = vw / ra; vy = (v.videoHeight - vh) / 2; }
-    x.drawImage(v, vx, vy, vw, vh, 0, 0, pw, ph);
-    x.restore();
-    if (hands.landmarks) {
-      // map landmarks through the same crop, mirrored
-      const lm = hands.landmarks.map((p) => ({ x: (p.x * v.videoWidth - vx) / vw, y: (p.y * v.videoHeight - vy) / vh }));
-      x.save(); x.beginPath(); x.rect(px, py, pw, ph); x.clip();
-      drawHand(x, lm, px, py, pw, ph, true, Math.max(2, pw / 160)); x.restore();
-    }
-    x.save(); x.strokeStyle = 'rgba(255,226,163,.6)'; x.lineWidth = 2;
-    x.beginPath(); x.roundRect ? x.roundRect(px, py, pw, ph, pw * 0.06) : x.rect(px, py, pw, ph); x.stroke(); x.restore();
-  }
-}
-
-// ============================================================
-//  Film mode: a scripted, cinematic run made for short videos.
-//  meteor → big bang → the galaxy spirals into a tree → the star ignites
+//  Film mode: the cinematic opening (and the full show).
+//  warp tunnel → big bang → the galaxy spirals into a tree → the star ignites
 //  → (photos) → words → (heart) → card. Camera, captions, flashes, shock
 //  waves and sound effects all hang off one timeline, cut to the music.
 // ============================================================
 const FX0 = { gather: 0, reveal: 1, bg: 1, sky: 1, snow: 1, code: 1, photos: 1, star: 1, title: 1, titleScale: 1, bright: 1, swirl: 1,
-  zoom: 1, roll: 0, shake: 0, bars: 0, flash: 0, fade: 0, core: 0, flare: 0, vig: 0 };
+  zoom: 1, roll: 0, shake: 0, bars: 0, flash: 0, fade: 0, core: 0, flare: 0, vig: 0, warp: 0, lead: 0, portal: 0 };
 const fx = { ...FX0, camH: 3.2, azVel: 0 };
 const FILM_CORE = [0, 0.6, 0];
 const easeOut = (x) => 1 - Math.pow(1 - x, 3);
@@ -2579,7 +2553,7 @@ function curve(el, arr) {
 function barFrac(w, h) { return w > h ? clamp((1 - w / h / 2.35) / 2, 0.06, 0.125) : 0.065; }
 function barH(r) { return fx.bars * barFrac(r.w, r.h) * r.h; }
 
-// ---------- sound effects (synthesised, mixed into the recording) ----------
+// ---------- sound effects (synthesised) ----------
 const sfx = {
   noise: null,
   src() {
@@ -2603,6 +2577,24 @@ const sfx = {
     const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 900;
     const og = c.createGain(); og.gain.setValueAtTime(0.0001, t); og.gain.exponentialRampToValueAtTime(vol * 0.3, t + dur * 0.97); og.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.05);
     o.connect(lp); lp.connect(og); og.connect(audio.master); o.start(t); o.stop(t + dur + 0.1);
+  },
+  // the warp: a rising rush of air, a sub drone and a shimmer that all peak at the jump
+  warp(dur) {
+    const c = audio.ctx; if (!c) return; const t = c.currentTime;
+    this.riser(dur, 0.16);
+    const n = this.src(), bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 0.8;
+    bp.frequency.setValueAtTime(140, t); bp.frequency.exponentialRampToValueAtTime(5200, t + dur);
+    const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.05, t + 0.8); g.gain.exponentialRampToValueAtTime(0.3, t + dur * 0.98); g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.08);
+    n.connect(bp); bp.connect(g); g.connect(audio.master); n.start(t); n.stop(t + dur + 0.15);
+    const o = c.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(36, t); o.frequency.exponentialRampToValueAtTime(74, t + dur);
+    const og = c.createGain(); og.gain.setValueAtTime(0.0001, t); og.gain.exponentialRampToValueAtTime(0.32, t + dur * 0.9); og.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.1);
+    o.connect(og); og.connect(audio.master); o.start(t); o.stop(t + dur + 0.15);
+    for (const [f0, f1, det] of [[220, 880, -7], [330, 1320, 6]]) {
+      const s2 = c.createOscillator(); s2.type = 'triangle'; s2.detune.value = det;
+      s2.frequency.setValueAtTime(f0, t + dur * 0.35); s2.frequency.exponentialRampToValueAtTime(f1, t + dur);
+      const sg = c.createGain(); sg.gain.setValueAtTime(0.0001, t); sg.gain.setValueAtTime(0.0001, t + dur * 0.35); sg.gain.exponentialRampToValueAtTime(0.035, t + dur * 0.97); sg.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.05);
+      s2.connect(sg); sg.connect(audio.master); s2.start(t); s2.stop(t + dur + 0.1);
+    }
   },
   // cinematic impact: a sub drop, a body thump and a crack of noise
   boom(vol = 1) {
@@ -2647,10 +2639,10 @@ const sfx = {
 
 // kind: 'short' (≈15 s, for Douyin), 'full' (≈30 s, with photos and the heart),
 //       'intro' (just the entrance, then the viewer takes over)
-// opt.record: stop the recording at the end · opt.auto: any key/click skips · opt.hold: wait for the countdown
+// opt.auto: any key/click skips
 function startFilm(kind, opt = {}) {
   ensureAudio();
-  const short = kind !== 'full', intro = kind === 'intro', recording = !!opt.record;
+  const short = kind !== 'full', intro = kind === 'intro';
   const to = cfg.to.trim(), from = cfg.from.trim();
   const nPhotos = short ? 0 : Math.min(2, textures.length);
   // cut to the music: every hit after the bang lands on a beat
@@ -2659,8 +2651,8 @@ function startFilm(kind, opt = {}) {
   const B = song ? 60 / song.bpm : 60 / (+cfg.filmBpm || 120);
   const snap = (s) => Math.max(1, Math.round(s / B)) * B;
   const P = {};
-  P.bang = short ? 1.5 : 2.0;
-  P.gather = P.bang + 0.15 + snap(short ? 2.0 : 3.4);
+  P.bang = short ? 5.2 : 5.6; // the warp: one light races down a tunnel through space and time
+  P.gather = P.bang + 0.15 + snap(short ? 1.6 : 2.6);
   P.ignite = P.gather + snap(short ? 2.8 : 4.2);
   let at = P.ignite + (nPhotos ? snap(2.7) : snap(short ? 1.8 : 2.7));
   P.photos = at; const slot = snap(2.7); at += nPhotos * slot;
@@ -2674,7 +2666,7 @@ function startFilm(kind, opt = {}) {
 
   const S = [];
   const cue = (t, f) => { if (t >= 0 && t <= P.end) S.push([t, f]); };
-  cue(0, () => sfx.riser(P.bang));
+  cue(0, () => sfx.warp(P.bang));
   cue(P.bang, () => { sfx.boom(1); if (cfg.music !== 'none') playMusic(true); });
   cue(P.gather - 0.5, () => sfx.whoosh(2.2, 0.2));
   cue(P.gather, () => { app.wSpeed = short ? 0.62 : 0.48; setShape('tree'); });
@@ -2695,18 +2687,18 @@ function startFilm(kind, opt = {}) {
     cue(P.card, () => { app.wSpeed = 0.62; setShape('card'); sfx.sparkle(); });
     cue(P.card + 0.6, () => launchFireworks(2, null, true));
   }
-  cue(P.end, recording ? () => stopRecording() : () => endFilm());
+  cue(P.end, () => endFilm());
   S.sort((a, b) => a[0] - b[0]);
 
   const mid = (a, b, f) => a + (b - a) * f;
   const F = {
     kind, P,
     popAt: P.gather + (short ? 2.0 : 2.8),
-    meteor: { a: P.bang - (short ? 0.85 : 1.1), b: P.bang - 0.02 },
     caps: [
-      { a: 0.15, b: P.bang - 0.05, text: to ? `To ${to}` : 'Christmas Eve', script: true, size: 0.9, y: 0.72 },
-      { a: P.bang + 0.55, b: P.gather - 0.1, text: to ? `${to}, tonight every star in the sky…` : 'Tonight, every star in the sky…' },
-      { a: P.gather + 0.35, b: P.ignite - 0.2, text: 'came together into a tree, just for you' },
+      { a: 0.5, b: 2.5, text: to ? `For ${to}` : 'Christmas Eve', script: true, size: 0.9, y: 0.76 },
+      { a: 2.7, b: P.bang - 0.3, text: 'One little light crossed space and time…' },
+      { a: P.bang + 0.55, b: P.gather - 0.1, text: 'and woke every star in the sky…' },
+      { a: P.gather + 0.35, b: P.ignite - 0.2, text: 'to become a tree, just for you' },
       ...(nPhotos ? [{ a: P.photos + 0.3, b: P.words - 0.3, text: 'and all of our little moments', y: 0.9, size: 0.8 }] : []),
     ],
     rings: [
@@ -2723,9 +2715,9 @@ function startFilm(kind, opt = {}) {
     zoom: [[0, 0.6], [P.bang, 0.55], [P.gather, 1.3, 'out'], [P.gather + 1.6, 0.85], [P.ignite, 1.14], [mid(P.ignite, P.words, 0.85), 1.06], [P.words + 0.3, 1.0], [P.end, 1.0]],
     camH: [[0, 1.0], [P.bang, 1.5], [P.gather, 12, 'out'], [P.gather + 1.5, -2.2], [P.ignite - 0.3, 1.8], [mid(P.ignite, P.words, 0.4), 3.2], [P.end, 3.2]],
     azVel: [[0, 0.1], [P.bang, 1.6], [P.gather - 0.2, 0.3, 'out'], [P.gather + 0.6, 1.1], [P.ignite, 0.4, 'out'], [P.words, 0.12], [P.end, 0.06]],
-    roll: [[0, 0], [P.bang, 0.28], [P.gather, -0.06, 'out'], [P.gather + 1.2, 0.1], [P.ignite, 0], [P.end, 0]],
+    roll: [[0, 0], [P.bang - 0.6, 0], [P.bang, 0.28], [P.gather, -0.06, 'out'], [P.gather + 1.2, 0.1], [P.ignite, 0], [P.end, 0]],
     bars: intro ? [[0, 0], [0.6, 1], [P.end - 0.9, 1], [P.end, 0]] : [[0, 0], [0.6, 1], [P.card - 0.2, 1], [P.card + 0.9, 0]],
-    fade: recording ? [[0, 0], [P.end - 1.1, 0], [P.end, 1]] : [[0, 0]],
+    fade: [[0, 0]],
   };
 
   if (intro) { // no hits after the star in the intro
@@ -2733,13 +2725,13 @@ function startFilm(kind, opt = {}) {
     F.shakes = F.shakes.filter((f) => f[0] < P.words);
     F.rings = F.rings.filter((w) => w.t < P.words);
   }
-  // set the stage at once, so a countdown already shows the black opening frame
   releaseFocus();
   app.wSpeed = 0.62;
   setShape('scatter'); app.w = [1, 0, 0, 0];
   app.focus.next = 0;
   stopMusic();
-  app.director = { t0: app.time, steps: S, i: 0, auto: !!opt.auto, handSkip: false, hold: !!opt.hold, film: F };
+  buildWarp();
+  app.director = { t0: app.time, steps: S, i: 0, auto: !!opt.auto, handSkip: false, hold: false, film: F };
   filmFx(app.director);
 }
 function filmEl(d) { return d.hold ? 0 : app.time - d.t0; }
@@ -2748,7 +2740,16 @@ function filmFx(d) {
   const F = d.film, P = F.P, el = filmEl(d);
   fx.gather = el < P.bang ? 1 : Math.pow(1 - seg(el, P.bang, P.bang + 1.6), 3);
   fx.reveal = el < P.bang ? 0 : 1;
-  fx.core = el < P.bang ? 0.15 + 0.85 * easeIn(seg(el, 0, P.bang)) : 0;
+  fx.core = 0;
+  // the warp: speed builds as a cube, then everything stretches into the jump
+  const wa = 0.3, wb = P.bang - 0.1, ws = seg(el, wa, wb), v0 = 5, v1 = 240, ee = Math.min(el, P.bang + 1);
+  warp.speed = v0 + (v1 - v0) * ws * ws * ws;
+  warp.travel = v0 * Math.max(0, ee - wa) + (v1 - v0) * (wb - wa) * Math.pow(seg(ee, wa, wb), 4) / 4 + (ee > wb ? (v1 - v0) * (ee - wb) : 0);
+  warp.rot = el * 0.3 + 1.6 * ws * ws;
+  warp.exit = easeIn(seg(el, P.bang - 0.55, P.bang));
+  fx.warp = smooth(seg(el, 0.1, 1.1)) * (1 - seg(el, P.bang - 0.02, P.bang + 0.3));
+  fx.lead = smooth(seg(el, 0.05, 0.6)) * (1 - seg(el, P.bang - 0.04, P.bang + 0.08));
+  fx.portal = el < P.bang ? easeIn(seg(el, P.bang - 0.8, P.bang)) : 1 - seg(el, P.bang, P.bang + 0.35);
   fx.bg = seg(el, P.bang, P.bang + 1.4);
   fx.sky = smooth(seg(el, P.bang + 0.2, P.bang + 2.2));
   fx.snow = smooth(seg(el, P.gather + 1, P.gather + 3));
@@ -2763,7 +2764,7 @@ function filmFx(d) {
   fx.swirl = el > P.gather - 0.2 && el < P.ignite ? 2.4 : 1;
   fx.zoom = curve(el, F.zoom); fx.camH = curve(el, F.camH); fx.azVel = curve(el, F.azVel); fx.roll = curve(el, F.roll);
   fx.flash = F.flashes.reduce((s, [t, a, k]) => s + a * pulse(el, t, k), 0);
-  fx.shake = F.shakes.reduce((s, [t, a, k]) => s + a * pulse(el, t, k), 0);
+  fx.shake = F.shakes.reduce((s, [t, a, k]) => s + a * pulse(el, t, k), 0) + (el < P.bang ? 0.3 * ws * ws : 0); // the tunnel rumbles
   fx.bars = curve(el, F.bars); fx.fade = curve(el, F.fade); fx.vig = 1;
 }
 function endFilm() {
@@ -2774,12 +2775,12 @@ function endFilm() {
   if (d && d.film) {
     // skipped during the opening: land on the tree, with music
     if (app.shape === 'scatter' && !app.card) setShape('tree');
-    if (app.mode === 'play' && !audio.playing && cfg.music !== 'none' && !rec.active) playMusic(true);
+    if (app.mode === 'play' && !audio.playing && cfg.music !== 'none') playMusic(true);
   }
 }
 function stopShow() { if (app.director && app.director.auto) { endFilm(); releaseFocus(); } }
 function maybeShow(now) {
-  if (!GIFT || app.ownTree || app.mode !== 'play' || app.director || rec.active || !$('#intro').hidden) return;
+  if (!GIFT || app.ownTree || app.mode !== 'play' || app.director || !$('#intro').hidden) return;
   const wait = hands.on && hands.ready ? 20000 : 9000;
   if (now - app.lastInput > wait) { startFilm('full', { auto: true }); app.director.handSkip = true; }
 }
@@ -2790,7 +2791,7 @@ function runDirector() {
   while (app.director === d && d.i < d.steps.length && el >= d.steps[d.i][0]) { d.steps[d.i][1](); d.i++; }
 }
 
-// ---------- film overlay: drawn on screen and into the recording ----------
+// ---------- film overlay ----------
 // world point → pixel in the overlay rect (null if behind the camera)
 function projTo(p, r, forRecord) {
   const v = viewMat, m = projMat;
@@ -2799,7 +2800,6 @@ function projTo(p, r, forRecord) {
   if (cw <= 0.01) return null;
   const sx = (cx / cw * 0.5 + 0.5) * innerWidth, sy = (0.5 - cy / cw * 0.5) * innerHeight;
   if (!forRecord) return [sx * PR, sy * PR];
-  // the recording is a centred cover-crop of the stage (see composeRecording)
   const st = app.stage, ta = r.w / r.h;
   let w = st.w, h = st.h;
   if (w / h > ta) w = h * ta; else h = w / ta;
@@ -2827,18 +2827,27 @@ function drawFilmUnder(ctx, r, forRecord) {
     ctx.fillRect(core[0] - L, core[1] - w / 2, L * 2, w);
     ctx.fillRect(core[0] - w / 2, core[1] - L * 0.55, w, L * 1.1);
   }
-  const m = F.meteor;
-  if (el > m.a && el < m.b) {
-    const k = easeIn(seg(el, m.a, m.b));
-    const A = [r.x + r.w * 1.06, r.y + barFrac(r.w, r.h) * r.h + r.h * 0.03]; // enters just below the top bar
-    const dx = core[0] - A[0], dy = core[1] - A[1], dl = Math.hypot(dx, dy) || 1;
-    const hx = A[0] + dx * k, hy = A[1] + dy * k;
-    const len = H * (0.12 + 0.5 * k), tx = hx - dx / dl * len, ty = hy - dy / dl * len;
-    const lg = ctx.createLinearGradient(hx, hy, tx, ty);
-    lg.addColorStop(0, 'rgba(255,255,255,1)'); lg.addColorStop(0.15, 'rgba(255,225,160,.75)'); lg.addColorStop(1, 'rgba(255,160,80,0)');
-    ctx.strokeStyle = lg; ctx.lineCap = 'round'; ctx.lineWidth = H * 0.008;
-    ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(hx, hy); ctx.stroke();
-    glowDot(ctx, hx, hy, H * 0.045, 1);
+  // the light at the end of the tunnel opens up around the core
+  if (fx.portal > 0.01) {
+    const R = H * (0.06 + 1.3 * fx.portal), a = Math.min(1, fx.portal * 1.1);
+    const g = ctx.createRadialGradient(core[0], core[1], 0, core[0], core[1], R);
+    g.addColorStop(0, `rgba(255,255,255,${a})`); g.addColorStop(0.25, `rgba(255,236,196,${0.75 * a})`);
+    g.addColorStop(0.6, `rgba(140,200,255,${0.25 * a})`); g.addColorStop(1, 'rgba(140,200,255,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(core[0], core[1], R, 0, Math.PI * 2); ctx.fill();
+  }
+  // the lead light: one particle racing ahead of the camera
+  if (fx.lead > 0.01) {
+    const P = F.P, k = seg(el, 0.3, P.bang - 0.1), pul = 1 + 0.14 * Math.sin(el * 14) + 0.08 * Math.sin(el * 37);
+    const rad = H * (0.011 + 0.016 * k * k) * pul, a = fx.lead;
+    glowDot(ctx, core[0], core[1], rad * 9, 0.38 * a, '200,235,255', '110,170,255');
+    glowDot(ctx, core[0], core[1], rad * 3, a, '255,255,255', '255,230,180');
+    const L = rad * (10 + 26 * k) * a, w = Math.max(1, H * 0.0022);
+    const lg = ctx.createLinearGradient(core[0] - L, 0, core[0] + L, 0);
+    lg.addColorStop(0, 'rgba(150,210,255,0)'); lg.addColorStop(0.5, `rgba(235,246,255,${0.85 * a})`); lg.addColorStop(1, 'rgba(150,210,255,0)');
+    ctx.fillStyle = lg; ctx.fillRect(core[0] - L, core[1] - w / 2, L * 2, w);
+    const vg = ctx.createLinearGradient(0, core[1] - L * 0.45, 0, core[1] + L * 0.45);
+    vg.addColorStop(0, 'rgba(150,210,255,0)'); vg.addColorStop(0.5, `rgba(235,246,255,${0.6 * a})`); vg.addColorStop(1, 'rgba(150,210,255,0)');
+    ctx.fillStyle = vg; ctx.fillRect(core[0] - w / 2, core[1] - L * 0.45, w, L * 0.9);
   }
   for (const w of F.rings) {
     const age = el - w.t;
@@ -3051,7 +3060,7 @@ function paintFlow() {
 // ============================================================
 let last = performance.now();
 // small console API for tinkering: __tree.setShape('heart'), __tree.cfg …
-window.__tree = { app, hands, rec, get cfg() { return cfg; }, setShape, focusNext, releaseFocus, buildGiftHTML: (withHands) => buildGiftHTML(withHands), startRecording, stopRecording, enterPlay, enterEdit, startHands, startFilm, endFilm, fx };
+window.__tree = { app, hands, get cfg() { return cfg; }, setShape, focusNext, releaseFocus, buildGiftHTML: (withHands) => buildGiftHTML(withHands), enterPlay, enterEdit, startHands, startFilm, endFilm, fx };
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   // adaptive resolution if the machine struggles
@@ -3063,10 +3072,9 @@ function frame(now) {
   step(dt);
   render();
   drawOverlay(octx, W, H, { x: app.stage.x * PR, y: app.stage.y * PR, w: app.stage.w * PR, h: app.stage.h * PR }, false);
-  if (rec.active) composeRecording();
   drawCamPreview();
-  document.body.classList.toggle('idle', app.mode === 'play' && now - app.lastInput > 4000 && !rec.active);
-  document.body.classList.toggle('filming', !!(app.director && app.director.film) && !rec.active);
+  document.body.classList.toggle('idle', app.mode === 'play' && now - app.lastInput > 4000);
+  document.body.classList.toggle('filming', !!(app.director && app.director.film));
   requestAnimationFrame(frame);
 }
 
@@ -3104,7 +3112,7 @@ function syncInputs() {
     if (el.type === 'checkbox') el.checked = !!v; else el.value = v ?? '';
     if (el.type === 'range') paintRange(el);
   });
-  renderThemes(); renderThumbs(); showMusicName(); renderFmt();
+  renderThemes(); renderThumbs(); showMusicName();
   $$('[data-k="particleText"]').forEach((el) => { el.placeholder = particleWordsDefault(); });
 }
 function particleWordsDefault() { return 'Merry Christmas' + (cfg.to.trim() ? '\n' + cfg.to.trim() : ''); }
@@ -3194,8 +3202,6 @@ $('#musicIn').addEventListener('change', (e) => {
 $('#musicSel').addEventListener('change', () => { if (audio.playing) playMusic(true); });
 $('#musicName').addEventListener('click', (e) => { if (e.target.closest('#musicPick')) $('#musicIn').click(); });
 
-function renderFmt() { $$('[data-fmt]').forEach((b) => b.classList.toggle('on', b.dataset.fmt === cfg.recFormat)); }
-$$('#fmtSeg,#fmtSeg2').forEach((s) => s.addEventListener('click', (e) => { const b = e.target.closest('[data-fmt]'); if (!b) return; cfg.recFormat = b.dataset.fmt; renderFmt(); saveSoon(); }));
 
 $('#resetBtn').addEventListener('click', () => {
   const keep = { photos: cfg.photos, to: cfg.to, from: cfg.from, message: cfg.message, particleText: cfg.particleText, musicData: cfg.musicData, musicName: cfg.musicName };
@@ -3282,10 +3288,9 @@ function enterPlay() {
   updateHandsBtn();
 }
 function enterEdit() {
-  if (rec.active) stopRecording();
   app.mode = 'edit';
   document.body.classList.remove('play', 'idle');
-  $('#playbar').hidden = true; $('#recpop').hidden = true; $('#makeOwn').hidden = true;
+  $('#playbar').hidden = true; $('#makeOwn').hidden = true;
   stopShow();
   stopMusic(); stopHands(); releaseFocus();
   if (app.card) setShape(app.shape);
@@ -3314,24 +3319,18 @@ $('#handsBtn').addEventListener('click', () => { if (hands.on) stopHands(); else
 $('#camMini').addEventListener('click', () => { const b = $('#cambox'); b.classList.toggle('mini'); $('#camMini').textContent = b.classList.contains('mini') ? 'Show' : 'Hide'; });
 $('#muteBtn').addEventListener('click', () => { ensureAudio(); if (!audio.playing && !app.muted) { playMusic(true); return; } setMuted(!app.muted); });
 $('#fullBtn').addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.().catch(() => {}); });
-$('#recBtn').addEventListener('click', () => { if (rec.active) stopRecording(); else { renderFmt(); $('#recpop').hidden = !$('#recpop').hidden; } });
-$('#giftBtn').addEventListener('click', () => { $('#recpop').hidden = true; exportGift(); });
-$('#recManual').addEventListener('click', () => startRecording(false));
-$('#recFilm').addEventListener('click', () => startRecording('short'));
-$('#recFilmLong').addEventListener('click', () => startRecording('full'));
+$('#recBtn').addEventListener('click', () => exportGift());
 $('#filmBtn').addEventListener('click', () => {
   if (app.director && app.director.film) { endFilm(); return; }
   startFilm('full', { auto: true });
   toast('🎬 Film mode: click or press any key to skip');
 });
-$('#recClose').addEventListener('click', () => { $('#recModal').hidden = true; $('#recVideo').pause(); });
-document.addEventListener('click', (e) => { if (!$('#recpop').hidden && !e.target.closest('#recpop,#recBtn')) $('#recpop').hidden = true; });
 
 // keyboard + mouse
 addEventListener('keydown', (e) => {
   if (e.target.closest('input,textarea,select')) return;
   app.lastInput = performance.now();
-  if (app.director) { if (app.director.auto) stopShow(); else { if (e.key === 'Escape') stopRecording(); return; } }
+  if (app.director) { if (app.director.auto) stopShow(); else return; }
   if (e.key === 'm' || e.key === 'M') { ensureAudio(); if (!audio.playing && !app.muted) playMusic(true); else setMuted(!app.muted); return; }
   if (e.key === 'b' || e.key === 'B') { ensureAudio(); launchFireworks(3); return; }
   if (e.key === 'w' || e.key === 'W') { toggleWand(); return; }
@@ -3339,7 +3338,7 @@ addEventListener('keydown', (e) => {
   const map = { 1: 'tree', 2: 'scatter', 3: 'words', 4: 'card', 5: 'heart' };
   if (map[e.key]) { releaseFocus(); setShape(map[e.key]); }
   else if (e.key === ' ') { e.preventDefault(); if (app.focus.active) releaseFocus(); else focusNext(); }
-  else if (e.key === 'Escape') { releaseFocus(); $('#recpop').hidden = true; }
+  else if (e.key === 'Escape') releaseFocus();
 });
 const drag = { on: false, x: 0, y: 0 };
 canvas.addEventListener('pointerdown', (e) => { stopShow(); app.lastInput = performance.now(); if (mouse.wand) return; drag.on = true; drag.x = e.clientX; drag.y = e.clientY; canvas.setPointerCapture(e.pointerId); });
