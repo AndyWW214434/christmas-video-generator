@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Starlight Tree · A Gesture-Controlled Christmas Gift</title>
-<meta name="description" content="Add their photos and your message, then send a glowing 3D particle Christmas tree they control with hand gestures. It opens with a warp through space, then the tree is theirs to play with.">
+<meta name="description" content="Add their photos and your message, then send a glowing 3D particle Christmas tree they control with hand gestures. It opens with a snowflake comet that draws the tree, then the tree is theirs to play with.">
 <meta property="og:title" content="Starlight Tree · A Gesture-Controlled Christmas Gift">
 <meta property="og:description" content="A glowing particle Christmas tree with your photos and message. Wave a hand to burst it into a galaxy, spell your words and open the card.">
 <meta name="theme-color" content="#05070c">
@@ -110,7 +110,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 .playbar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;z-index:30;
   padding:8px;border-radius:18px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);
   transition:opacity .6s;max-width:calc(100vw - 24px);flex-wrap:wrap;justify-content:center}
-body.idle .playbar,body.idle .legend,body.idle .cambox .cam-actions{opacity:.12}
+body.idle .playbar,body.idle .legend,body.idle .cambox .cam-actions,body.filming .playbar{opacity:.12}
 body.idle .playbar:hover{opacity:1}
 .pb-group{display:flex;gap:4px}
 .pb{min-height:44px;min-width:44px;border:0;border-radius:12px;background:transparent;color:var(--ink);font-size:14px;padding:0 12px;white-space:nowrap;transition:background .2s,color .2s}
@@ -241,8 +241,11 @@ body.idle .makeown{opacity:0}
         <label class="f"><span>Particle font</span><select class="in" data-k="font">
           <option value="script">Script</option><option value="serif">Serif</option><option value="sans">Bold sans</option>
         </select></label>
-        <label class="f"><span>Title above the tree</span><input class="in" data-k="title" maxlength="28" placeholder="Merry Christmas"></label>
+        <label class="f"><span>Title</span><input class="in" data-k="title" maxlength="28" placeholder="Merry Christmas"></label>
       </div>
+      <label class="f"><span>Title position</span><select class="in" data-k="titlePos">
+        <option value="below">Written under the tree</option><option value="above">Above the tree</option>
+      </select></label>
       <label class="f"><span>Your message</span><textarea class="in" data-k="message" rows="4" maxlength="220"></textarea></label>
       <label class="f"><span>Sign-off</span><select class="in" data-k="signoff">
         <option>With love,</option><option>Love always,</option><option>Warmest wishes,</option><option>Merry Christmas,</option><option>Hugs,</option><option>Cheers,</option>
@@ -261,6 +264,14 @@ body.idle .makeown{opacity:0}
       <label class="f"><span>Lights</span><select class="in" data-k="lightsStyle">
         <option value="theme">Match the theme</option><option value="multi">Multicolor</option><option value="warm">Warm white &amp; gold</option>
       </select></label>
+      <div class="row2">
+        <label class="f"><span>On top</span><select class="in" data-k="topper">
+          <option value="snowflake">Snowflake</option><option value="star">Star</option>
+        </select></label>
+        <label class="f"><span>Opening</span><select class="in" data-k="intro">
+          <option value="comet">Comet</option><option value="warp">Warp tunnel</option>
+        </select></label>
+      </div>
       <div class="sl"><span>Particles</span><input type="range" data-k="particles" min="6000" max="60000" step="1000"><output></output></div>
       <div class="sl"><span>Height</span><input type="range" data-k="height" min="0.75" max="1.25" step="0.01"><output></output></div>
       <div class="sl"><span>Width</span><input type="range" data-k="width" min="0.7" max="1.35" step="0.01"><output></output></div>
@@ -268,10 +279,11 @@ body.idle .makeown{opacity:0}
       <div class="sl"><span>Ornaments</span><input type="range" data-k="ornaments" min="0" max="300" step="5"><output></output></div>
       <div class="sl"><span>Photo size</span><input type="range" data-k="photoSize" min="0.6" max="1.8" step="0.05"><output></output></div>
       <div class="sl"><span>Snow</span><input type="range" data-k="snow" min="0" max="2500" step="50"><output></output></div>
+      <div class="sl"><span>Ribbon turns</span><input type="range" data-k="ribbonTurns" min="2" max="8" step="0.5"><output></output></div>
       <div class="sl"><span>Spin</span><input type="range" data-k="spin" min="0" max="0.8" step="0.01"><output></output></div>
       <div class="sl"><span>Brightness</span><input type="range" data-k="glow" min="0.4" max="1.8" step="0.05"><output></output></div>
       <div class="sl"><span>Bloom</span><input type="range" data-k="bloom" min="0" max="2" step="0.05"><output></output></div>
-      <label class="check"><input type="checkbox" data-k="ribbon">Golden spiral ribbon</label>
+      <label class="check"><input type="checkbox" data-k="ribbon">Spiral ribbon</label>
       <label class="check"><input type="checkbox" data-k="codeBg">Flowing code on the left (shows how it's made)</label>
     </section>
 
@@ -289,7 +301,7 @@ body.idle .makeown{opacity:0}
 
     <section>
       <h3>Export</h3>
-      <p class="hint" style="margin:0 0 10px">Your gift is <b style="color:var(--gold2)">one web page</b>. Send the file; they open it in Chrome or Edge on a computer, watch a light warp through space and become your tree, then play with it using their hands.</p>
+      <p class="hint" style="margin:0 0 10px">Your gift is <b style="color:var(--gold2)">one web page</b>. Send the file; they open it in Chrome or Edge on a computer, watch the opening build your tree, then play with it using their hands.</p>
       <label class="check"><input type="checkbox" data-k="bundleHands">Pack hand tracking into the file (works fully offline; the file is ~31 MB)</label>
     </section>
     <p style="text-align:center;margin:0"><button class="linkbtn" id="resetBtn" type="button">Reset the tree style</button></p>
@@ -407,22 +419,32 @@ function gestureTip(msg) {
 
 // ---------- configuration ----------
 const THEMES = {
-  emerald: { name: 'Emerald', leafA: '#0e6b3a', leafB: '#6ee7a4', star: '#ffd66b', bg: '#03070b', lights: ['#ffd36b', '#ff5a64', '#7cc8ff', '#fff1cf', '#ff9f43'], orn: ['#d4222f', '#f2c14e', '#e3e9f2', '#2f6fd6'] },
-  rose:    { name: 'Rose', leafA: '#c2185b', leafB: '#ffb3d1', star: '#ffe3ef', bg: '#0b0410', lights: ['#ffffff', '#ffd1e6', '#ff8fc4', '#fff0a8'], orn: ['#ff4f8b', '#ffd0e2', '#f2c14e', '#ffffff'] },
-  ice:     { name: 'Ice', leafA: '#1565c0', leafB: '#bfe6ff', star: '#eaf7ff', bg: '#020711', lights: ['#ffffff', '#a8e1ff', '#c9b8ff', '#e0fbff'], orn: ['#2f80d6', '#d6ecff', '#c5ccd8', '#8f7dff'] },
-  gold:    { name: 'Champagne', leafA: '#a86b12', leafB: '#ffe6a6', star: '#fff4cc', bg: '#070503', lights: ['#fff6dc', '#ffcf70', '#ffae4f', '#ffffff'], orn: ['#c81e2c', '#f2c14e', '#fff0c7', '#7a4a22'] },
-  aurora:  { name: 'Aurora', leafA: '#6d28d9', leafB: '#5eead4', star: '#f5d0fe', bg: '#04030b', lights: ['#f0abfc', '#99f6e4', '#fde68a', '#ffffff'], orn: ['#a855f7', '#2dd4bf', '#f2c14e', '#f0abfc'] },
+  frost:   { name: 'Frost', leafA: '#2a66c8', leafB: '#e2f3ff', star: '#ffffff', bg: '#040a16', lights: ['#ffffff', '#d6eeff', '#a9dcff', '#eef6ff'], orn: ['#cfe6ff', '#ffffff', '#9cc8ff', '#e0e8f5'], glow: '140,200,255', title: '#f4fbff' },
+  emerald: { name: 'Emerald', leafA: '#0e6b3a', leafB: '#6ee7a4', star: '#ffd66b', bg: '#03070b', lights: ['#ffd36b', '#ff5a64', '#7cc8ff', '#fff1cf', '#ff9f43'], orn: ['#d4222f', '#f2c14e', '#e3e9f2', '#2f6fd6'], glow: '243,201,114', title: '#ffe2a3' },
+  rose:    { name: 'Rose', leafA: '#c2185b', leafB: '#ffb3d1', star: '#ffe3ef', bg: '#0b0410', lights: ['#ffffff', '#ffd1e6', '#ff8fc4', '#fff0a8'], orn: ['#ff4f8b', '#ffd0e2', '#f2c14e', '#ffffff'], glow: '255,140,190', title: '#ffe6f0' },
+  ice:     { name: 'Ice', leafA: '#1565c0', leafB: '#bfe6ff', star: '#eaf7ff', bg: '#020711', lights: ['#ffffff', '#a8e1ff', '#c9b8ff', '#e0fbff'], orn: ['#2f80d6', '#d6ecff', '#c5ccd8', '#8f7dff'], glow: '150,205,255', title: '#eef8ff' },
+  gold:    { name: 'Champagne', leafA: '#a86b12', leafB: '#ffe6a6', star: '#fff4cc', bg: '#070503', lights: ['#fff6dc', '#ffcf70', '#ffae4f', '#ffffff'], orn: ['#c81e2c', '#f2c14e', '#fff0c7', '#7a4a22'], glow: '243,201,114', title: '#ffe9b8' },
+  aurora:  { name: 'Aurora', leafA: '#6d28d9', leafB: '#5eead4', star: '#f5d0fe', bg: '#04030b', lights: ['#f0abfc', '#99f6e4', '#fde68a', '#ffffff'], orn: ['#a855f7', '#2dd4bf', '#f2c14e', '#f0abfc'], glow: '214,160,255', title: '#f8e8ff' },
 };
 const MULTI = ['#ff4d5e', '#ffd34d', '#4dc3ff', '#7dff8a', '#ff8af0', '#ffffff'];
 const WARM = ['#fff3d6', '#ffd58a', '#ffbf69', '#ffe8b8'];
 const DEFAULTS = {
-  to: '', from: '', title: 'Merry Christmas', particleText: '', font: 'script', signoff: 'With love,',
+  styleVer: 2,
+  to: '', from: '', title: 'Merry Christmas', titlePos: 'below', particleText: '', font: 'script', signoff: 'With love,',
   message: 'May your winter be full of warm light,\nand every wish you make be heard by the stars.\nMerry Christmas!',
   photos: [],
-  theme: 'emerald', leafA: THEMES.emerald.leafA, leafB: THEMES.emerald.leafB, star: THEMES.emerald.star, bg: THEMES.emerald.bg,
-  lightsStyle: 'theme', particles: 22000, height: 1, width: 1, lights: 380, ornaments: 110, photoSize: 1, snow: 700, spin: 0.16, glow: 1, bloom: 1, ribbon: true, codeBg: true, bundleHands: false,
+  theme: 'frost', leafA: THEMES.frost.leafA, leafB: THEMES.frost.leafB, star: THEMES.frost.star, bg: THEMES.frost.bg,
+  lightsStyle: 'theme', particles: 24000, height: 1, width: 0.86, lights: 300, ornaments: 0, photoSize: 1, snow: 1400, spin: 0.16, glow: 1, bloom: 1,
+  ribbon: true, ribbonTurns: 4.5, topper: 'snowflake', intro: 'comet', codeBg: false, bundleHands: false,
   music: 'jingle', musicData: null, musicName: '',
 };
+// settings saved by an older version: keep their photos, words and music, take the new look
+const CONTENT_KEYS = ['to', 'from', 'title', 'particleText', 'font', 'signoff', 'message', 'photos', 'music', 'musicData', 'musicName', 'bundleHands'];
+function keepContent(saved) { const o = {}; for (const k of CONTENT_KEYS) if (k in saved) o[k] = saved[k]; return o; }
+// colours of the glow and the written title, per theme (a custom theme takes them from the star)
+function rgbStr(hex) { return hex3(hex).map((v) => Math.round(v * 255)).join(','); }
+function glowRGB() { const t = THEMES[cfg.theme]; return (t && t.glow) || rgbStr(cfg.star); }
+function titleFill() { const t = THEMES[cfg.theme]; return (t && t.title) || cfg.star; }
 let cfg = structuredClone(DEFAULTS);
 const MAX_PHOTOS = 30;
 
@@ -505,7 +527,7 @@ uniform mat4 uProj, uView;
 uniform mat3 uFaceH, uFaceT;
 uniform vec4 uW;
 uniform float uTime, uFocal, uSize, uBright, uMaxPt, uBeat;
-uniform float uGather, uReveal, uSwirl;
+uniform float uGather, uReveal, uSwirl, uPour, uRibLock, uRibDraw;
 uniform vec3 uHeartCol, uTextCol, uGatherC;
 uniform vec4 uHand; // hand ray in view space (x/z, y/z), radius, strength
 out vec3 vColor;
@@ -527,9 +549,18 @@ void main(){
   // uSwirl > 1 turns the hop between shapes into one big vortex (film mode)
   p.xz = rot(transit*((aRand.y-0.5)*4.0 + (uSwirl-1.0)*(2.0+aRand.x))) * p.xz;
   p.y += transit*sin(aRand.y*20.0)*1.2;
-  // film mode: everything packed into one glowing point, then the big bang
-  float g = clamp(uGather*1.3 - aRand.x*0.3, 0.0, 1.0);
-  p = mix(p, uGatherC + (aRand.xyz-0.5)*0.35, g);
+  float kind = aRand.w;
+  // the ribbon being drawn in the opening already sits on the tree
+  float lockR = (kind > 1.5 && kind < 2.5) ? uRibLock : 0.0;
+  p = mix(p, t, lockR);
+  // film mode: everything packed into one glowing point, then released, either all at once
+  // (the big bang) or top first, spraying outward and falling into place (the pour)
+  float S = mix(0.3, 1.6, uPour);
+  float g = clamp(uGather*(1.0+S) - mix(aRand.x, aRand.z, uPour)*S, 0.0, 1.0) * (1.0 - lockR);
+  float gm = mix(g, 1.0 - (1.0-g)*(1.0-g), uPour);
+  vec3 q = mix(p, uGatherC + (aRand.xyz-0.5)*0.35, gm);
+  q.xz += normalize(p.xz + vec2(1e-3)) * sin(g*3.14159) * 1.8 * uPour;
+  p = q;
   vec4 mv = uView*vec4(p,1.0);
   // the hand (or mouse) is a beam through the scene: particles near it flow aside and flare up
   float push = 0.0;
@@ -541,19 +572,25 @@ void main(){
     mv.xy += (q/max(ql,1e-4)) * push * uHand.z * (0.7 + 0.7*aRand.x) * dz;
   }
   gl_Position = uProj*mv;
-  float kind = aRand.w;
   float tw = 0.5+0.5*sin(uTime*(1.2+aRand.x*3.5)+aRand.y*40.0);
   float sz = uSize*(0.55+aRand.x*0.9);
   float b;
   if(kind<0.5){ b = 0.42 + 0.22*tw; }
   else if(kind<1.5){ sz *= 2.5; b = 0.45 + 1.0*tw*tw; }
-  else if(kind<2.5){ sz *= 1.25; b = 0.85 + 0.3*tw; }
+  else if(kind<2.5){ // the ribbon: a fine bright line with glints running up it
+    float run = pow(0.5+0.5*sin(aRand.y*44.0 - uTime*5.0), 12.0);
+    sz *= 0.72; b = mix(0.6, 1.0 + 0.2*tw + 1.6*run, w.y);
+  }
   else { sz *= 2.8; b = 0.75 + 0.35*tw; }
   vec3 col = aColor;
   col = mix(col, uHeartCol*(0.75+0.5*aRand.x), w.z*(kind<0.5?0.9:0.45));
   col = mix(col, uTextCol*(0.8+0.45*aRand.x), w.w*(kind<0.5?0.85:0.35));
   float chaosB = mix(1.0, 0.8 + 0.6*tw, w.x);
-  vColor = col*b*uBright*chaosB*uReveal*(1.0 + 1.5*g)*(1.0 + 1.6*push);
+  // while the comet draws the ribbon, only the part behind it shows, brightest at its head
+  float ribVis = 1.0, head = 0.0;
+  if (lockR > 0.0) { ribVis = smoothstep(aRand.y - 0.006, aRand.y, uRibDraw); head = exp(-abs(uRibDraw - aRand.y)*90.0) * ribVis * 4.0; }
+  float rev = mix(uReveal, ribVis, lockR);
+  vColor = col*b*uBright*chaosB*rev*(1.0 + 1.5*g*(1.0 - 0.6*uPour) + head)*(1.0 + 1.6*push);
   sz *= 1.0 - 0.75*g;
   gl_PointSize = clamp(sz*uFocal/(-mv.z), 1.0, uMaxPt);
 }`, GLOW_FS);
@@ -895,6 +932,15 @@ function lightPalette() {
   if (cfg.lightsStyle === 'warm') return WARM;
   return (THEMES[cfg.theme] || THEMES.emerald).lights;
 }
+// the spiral ribbon, s = 0 at the bottom … 1 at the top (the comet of the opening flies along it)
+function ribbonAt(s, out = [0, 0, 0]) {
+  const ny = 0.015 + s * 0.935, k = 1 - ny;
+  const a = s * Math.PI * 2 * clamp(+cfg.ribbonTurns || 4.5, 1, 12) + 0.6;
+  const rr = geo.R * k * (0.98 + 0.32 * k * k) + 0.3;
+  out[0] = Math.cos(a) * rr; out[1] = -geo.H / 2 + ny * geo.H; out[2] = Math.sin(a) * rr;
+  return out;
+}
+const groundY = () => -geo.H / 2 - 0.35;
 function treeRadiusAt(ny) {
   const f = (ny * 7) % 1;
   return geo.R * (1 - ny) * (0.8 + 0.3 * (1 - f)) + 0.06;
@@ -932,39 +978,43 @@ function heartPoint(out, o, outline) {
 }
 
 function buildShape() {
-  const N = Math.round(cfg.particles), L = Math.round(cfg.lights), T = N + L;
+  const N = Math.round(cfg.particles), L = Math.round(cfg.lights);
+  const RB = cfg.ribbon ? Math.round(950 * clamp(+cfg.ribbonTurns || 4.5, 1, 12)) : 0; // enough points to read as one fine line
+  const T = N + L + RB;
   geo.H = 14 * cfg.height; geo.R = 5.4 * cfg.width;
-  const H = geo.H;
+  const H = geo.H, gy = groundY();
   const chaos = new Float32Array(T * 3), tree = new Float32Array(T * 3), heart = new Float32Array(T * 3);
   const color = new Float32Array(T * 3), rand = new Float32Array(T * 4);
   const A = hex3(cfg.leafA), B = hex3(cfg.leafB), S = hex3(cfg.star);
   const pal = lightPalette().map(hex3);
   const orn = [hex3('#ff4d5e'), hex3('#ffd25e'), hex3('#e8f0ff'), S];
-  const ribbonFrac = cfg.ribbon ? 0.07 : 0;
+  const rp = [0, 0, 0];
   for (let i = 0; i < T; i++) {
     const o3 = i * 3, o4 = i * 4;
     let kind = 0;
     const r = Math.random();
-    if (i >= N) kind = 1;
-    else if (r < ribbonFrac) kind = 2;
-    else if (r < ribbonFrac + 0.008) kind = 3;
-    const base = kind === 0 && r > 0.95; // glowing skirt at the base
-    let ny, x, y, z;
+    if (i >= N + L) kind = 2;
+    else if (i >= N) kind = 1;
+    else if (r < 0.008) kind = 3;
+    // the glow pooled under the tree, and faint rings on the snow around it
+    const ground = kind === 0 && r > 0.94 ? (Math.random() < 0.42 ? 1 : 2) : 0;
+    let ny, x, y, z, s = 0, rim = false;
     if (kind === 2) {
-      const s = Math.random();
-      ny = s * 0.96;
-      const a = s * Math.PI * 2 * 5.5;
-      const rr = treeRadiusAt(ny) * 0.98 + 0.22;
-      x = Math.cos(a) * rr + gauss() * 0.06; z = Math.sin(a) * rr + gauss() * 0.06; y = -H / 2 + ny * H + gauss() * 0.06;
-    } else if (base) {
+      s = (i - N - L + Math.random()) / RB;
+      ribbonAt(s, rp);
+      ny = 0.015 + s * 0.935;
+      x = rp[0] + gauss() * 0.03; y = rp[1] + gauss() * 0.03; z = rp[2] + gauss() * 0.03;
+    } else if (ground) {
       ny = 0;
-      const a = rnd(0, Math.PI * 2), rr = geo.R * (0.9 + Math.pow(Math.random(), 0.5) * 0.75);
-      x = Math.cos(a) * rr; z = Math.sin(a) * rr; y = -H / 2 - 0.25 + gauss() * 0.08;
+      const a = rnd(0, Math.PI * 2);
+      const rr = ground === 1 ? geo.R * 0.5 * Math.sqrt(Math.random()) : geo.R * (1.3 + ((Math.random() * 4) | 0) * 0.5) + gauss() * 0.04;
+      x = Math.cos(a) * rr; z = Math.sin(a) * rr; y = gy + (ground === 1 ? gauss() * 0.05 : 0);
     } else {
       ny = 1 - Math.sqrt(Math.random());
       if (kind === 0 && Math.random() < 0.04) ny = rnd(0, 0.05); // trunk area hint
       const rMax = treeRadiusAt(ny);
       const rr = kind === 0 ? rMax * Math.pow(Math.random(), 0.32) : rMax * rnd(0.92, 1.04) + 0.12;
+      rim = kind === 0 && rr > rMax * 0.9 && (ny * 7) % 1 < 0.3;
       const a = rnd(0, Math.PI * 2);
       x = Math.cos(a) * rr; z = Math.sin(a) * rr;
       y = -H / 2 + ny * H - (rr / Math.max(rMax, 0.01)) * 0.25 * ((ny * 7) % 1);
@@ -974,16 +1024,19 @@ function buildShape() {
     heartPoint(heart, o3, kind === 1 ? Math.random() < 0.8 : Math.random() < 0.28);
     let c;
     if (kind === 1) c = pal[(Math.random() * pal.length) | 0];
-    else if (kind === 2) c = [lerp(S[0], 1, 0.25), lerp(S[1], 0.85, 0.25), lerp(S[2], 0.5, 0.25)];
+    else if (kind === 2) c = [lerp(S[0], 1, 0.45), lerp(S[1], 1, 0.45), lerp(S[2], 1, 0.45)];
     else if (kind === 3) c = orn[(Math.random() * orn.length) | 0];
     else {
       const m = Math.pow(Math.random(), 1.4);
       c = [lerp(A[0], B[0], m), lerp(A[1], B[1], m), lerp(A[2], B[2], m)];
-      if (base) c = c.map((v) => v * 0.8);
+      if (ground === 1) c = c.map((v) => lerp(v, 1, 0.5));
+      if (ground === 2) c = c.map((v) => lerp(v, 1, 0.3) * 0.32);
+      if (rim) c = c.map((v) => lerp(v, 1, 0.55) * 1.25);
       if (Math.random() < 0.035) c = [lerp(c[0], 1, 0.7), lerp(c[1], 1, 0.7), lerp(c[2], 1, 0.7)]; // frosty sparkles
     }
     color[o3] = c[0]; color[o3 + 1] = c[1]; color[o3 + 2] = c[2];
-    rand[o4] = Math.random(); rand[o4 + 1] = Math.random();
+    rand[o4] = Math.random();
+    rand[o4 + 1] = kind === 2 ? s : Math.random(); // the ribbon keeps its place along the spiral here
     rand[o4 + 2] = kind === 1 ? Math.random() : clamp(ny * 0.65 + Math.random() * 0.35, 0, 1);
     rand[o4 + 3] = kind;
   }
@@ -1041,20 +1094,49 @@ function buildText() {
 }
 
 function buildStar() {
-  const n = 1600, pos = new Float32Array(n * 3), rand = new Float32Array(n * 4);
-  const R1 = 1.25, R2 = 0.52;
-  const poly = [];
-  for (let i = 0; i < 10; i++) { const r = i % 2 ? R2 : R1, a = Math.PI / 2 + i * Math.PI / 5; poly.push([Math.cos(a) * r, Math.sin(a) * r]); }
-  const inside = (px, py) => { let c = false; for (let i = 0, j = 9; i < 10; j = i++) { const [xi, yi] = poly[i], [xj, yj] = poly[j]; if ((yi > py) !== (yj > py) && px < (xj - xi) * (py - yi) / (yj - yi) + xi) c = !c; } return c; };
-  for (let i = 0; i < n; i++) {
-    let x, y;
-    if (i < n * 0.35) { // outline
-      const e = (Math.random() * 10) | 0, t = Math.random(); const a = poly[e], b = poly[(e + 1) % 10];
-      x = lerp(a[0], b[0], t); y = lerp(a[1], b[1], t);
-    } else { do { x = rnd(-R1, R1); y = rnd(-R1, R1); } while (!inside(x, y)); }
-    const dd = Math.hypot(x, y) / R1;
-    pos[i * 3] = x; pos[i * 3 + 1] = y; pos[i * 3 + 2] = (Math.random() - 0.5) * 0.5 * (1 - dd);
-    rand[i * 4] = Math.random(); rand[i * 4 + 1] = Math.random(); rand[i * 4 + 2] = 0.6 + Math.random() * 0.4; rand[i * 4 + 3] = 0;
+  const flake = cfg.topper !== 'star';
+  const n = flake ? 2600 : 1600, pos = new Float32Array(n * 3), rand = new Float32Array(n * 4);
+  if (flake) {
+    // a six-armed ice crystal: each arm has two pairs of side branches; a small hexagon in the middle
+    const segs = [];
+    for (let k = 0; k < 6; k++) {
+      const a = Math.PI / 2 + k * Math.PI / 3, ca = Math.cos(a), sa = Math.sin(a);
+      segs.push([[ca * 0.14, sa * 0.14], [ca * 1.2, sa * 1.2], 1]);
+      for (const [d, len] of [[0.46, 0.36], [0.8, 0.24]]) {
+        for (const sg of [-1, 1]) { const ba = a + sg * Math.PI / 3; segs.push([[ca * d, sa * d], [ca * d + Math.cos(ba) * len, sa * d + Math.sin(ba) * len], 0.75]); }
+      }
+      const a2 = a + Math.PI / 3;
+      segs.push([[ca * 0.28, sa * 0.28], [Math.cos(a2) * 0.28, Math.sin(a2) * 0.28], 0.6]);
+    }
+    const lens = segs.map(([p, q, w]) => Math.hypot(q[0] - p[0], q[1] - p[1]) * w);
+    const tot = lens.reduce((s, v) => s + v, 0);
+    for (let i = 0; i < n; i++) {
+      let x, y;
+      if (i < n * 0.025) { const rr = Math.random() * 0.16, aa = rnd(0, Math.PI * 2); x = Math.cos(aa) * rr; y = Math.sin(aa) * rr; } // a bright heart
+      else {
+        let u = Math.random() * tot, j = 0;
+        while (j < segs.length - 1 && u > lens[j]) { u -= lens[j]; j++; }
+        const [p, q] = segs[j], f = Math.random();
+        x = lerp(p[0], q[0], f) + gauss() * 0.016; y = lerp(p[1], q[1], f) + gauss() * 0.016;
+      }
+      pos[i * 3] = x; pos[i * 3 + 1] = y; pos[i * 3 + 2] = gauss() * 0.03;
+      rand[i * 4] = Math.random(); rand[i * 4 + 1] = Math.random(); rand[i * 4 + 2] = 0.65 + Math.random() * 0.35; rand[i * 4 + 3] = 0;
+    }
+  } else {
+    const R1 = 1.25, R2 = 0.52;
+    const poly = [];
+    for (let i = 0; i < 10; i++) { const r = i % 2 ? R2 : R1, a = Math.PI / 2 + i * Math.PI / 5; poly.push([Math.cos(a) * r, Math.sin(a) * r]); }
+    const inside = (px, py) => { let c = false; for (let i = 0, j = 9; i < 10; j = i++) { const [xi, yi] = poly[i], [xj, yj] = poly[j]; if ((yi > py) !== (yj > py) && px < (xj - xi) * (py - yi) / (yj - yi) + xi) c = !c; } return c; };
+    for (let i = 0; i < n; i++) {
+      let x, y;
+      if (i < n * 0.35) { // outline
+        const e = (Math.random() * 10) | 0, t = Math.random(); const a = poly[e], b = poly[(e + 1) % 10];
+        x = lerp(a[0], b[0], t); y = lerp(a[1], b[1], t);
+      } else { do { x = rnd(-R1, R1); y = rnd(-R1, R1); } while (!inside(x, y)); }
+      const dd = Math.hypot(x, y) / R1;
+      pos[i * 3] = x; pos[i * 3 + 1] = y; pos[i * 3 + 2] = (Math.random() - 0.5) * 0.5 * (1 - dd);
+      rand[i * 4] = Math.random(); rand[i * 4 + 1] = Math.random(); rand[i * 4 + 2] = 0.6 + Math.random() * 0.4; rand[i * 4 + 3] = 0;
+    }
   }
   upload(star, 0, pos, 3); upload(star, 1, rand, 4); star.count = n;
   upload(glowPt, 0, new Float32Array([0, 0, 0]), 3); upload(glowPt, 1, new Float32Array([0.5, 0, 1, 0]), 4); glowPt.count = 1;
@@ -1455,6 +1537,16 @@ function stepMagic(dt) {
       }
     }
   }
+  const cf = app.director && app.director.film;
+  if (cf && cf.style === 'comet') { // the comet sheds glittering dust that drifts down like snow
+    const el = filmEl(app.director);
+    const c = el < cf.P.top ? projTo(cometPos(cf, el), null, false) : null;
+    if (c) for (let i = 0; i < 3; i++) {
+      const a = Math.random() * Math.PI * 2, v = rnd(8, 40) * S;
+      spark({ x: c[0] / PR + rnd(-3, 3) * S, y: c[1] / PR + rnd(-3, 3) * S, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 10 * S, life: 0, max: rnd(0.6, 1.4), size: rnd(0.6, 1.6) * S,
+        col: Math.random() < 0.6 ? '#ffffff' : '#a9dcff', drag: 1.2, g: 14, tw: Math.random() * 10, glitter: Math.random() < 0.5 });
+    }
+  }
   // wand: a pointing finger (or the mouse in wand mode) trails sparkles
   let tip = null;
   if (handLive && hd.wand) tip = [st.x + hd.tipX * st.w, st.y + hd.tipY * st.h];
@@ -1578,7 +1670,7 @@ function drawMagic(ctx, r, forRecord) {
     const p = projTo(w.pos, r, forRecord);
     if (!p || k < 0 || k > 1) continue;
     const R = (1 - Math.pow(1 - k, 3)) * w.max * H, a = Math.pow(1 - k, 1.6) * w.a;
-    ctx.strokeStyle = `rgba(255,226,165,${a})`; ctx.lineWidth = Math.max(1, H * 0.01 * (1 - k));
+    ctx.strokeStyle = `rgba(${glowRGB()},${a})`; ctx.lineWidth = Math.max(1, H * 0.01 * (1 - k));
     ctx.beginPath(); ctx.arc(p[0], p[1], R, 0, Math.PI * 2); ctx.stroke();
     ctx.strokeStyle = `rgba(150,205,255,${a * 0.5})`; ctx.lineWidth = Math.max(1, H * 0.004 * (1 - k));
     ctx.beginPath(); ctx.arc(p[0], p[1], R * 0.8, 0, Math.PI * 2); ctx.stroke();
@@ -1779,8 +1871,9 @@ function step(dt) {
   const st = app.stage;
   const cropW = st.w * crop.fx, cropH = st.h * crop.fy;
   const fh = cropH / innerHeight * (1 - 2 * barFrac(cropW, cropH) * fx.bars), fw = cropW / innerHeight; // fit between the film's black bars
-  const dist = Math.max(30 * Math.max(1, cfg.height * 0.95) / fh, 18.5 * Math.max(1, cfg.width) / fw) * app.zoom * fx.zoom;
-  camTarget = [0, 0.35, 0];
+  const roomT = cfg.titlePos !== 'above' && cfg.title.trim() ? app.w[1] * (1 - app.cardAmt) : 0; // the title is written under the tree
+  const dist = Math.max(30 * Math.max(1, cfg.height * 0.95) / fh, 18.5 * Math.max(1, cfg.width) / fw) * app.zoom * fx.zoom * (1 + 0.07 * roomT);
+  camTarget = [0, 0.35 - 1.7 * roomT, 0]; // room under the tree for the written title
   const horiz = Math.sqrt(Math.max(1, dist * dist - app.camH * app.camH));
   camPos = [Math.sin(app.az) * horiz, camTarget[1] + app.camH, Math.cos(app.az) * horiz];
   if (fx.shake > 0.002) { // camera shake on the big hits
@@ -1960,7 +2053,7 @@ function render() {
     gl.uniform1f(ou.uTime, t); gl.uniform1f(ou.uFocal, focal); gl.uniform1f(ou.uMaxPt, MAXPT);
     gl.uniform1f(ou.uBright, (0.78 + 0.22 * Math.min(1.4, cfg.glow)) * Math.min(1.35, fx.bright));
     gl.uniform1f(ou.uGather, fx.gather); gl.uniform1f(ou.uReveal, fx.reveal); gl.uniform1f(ou.uSwirl, fx.swirl);
-    gl.uniform3fv(ou.uGatherC, FILM_CORE);
+    gl.uniform3fv(ou.uGatherC, filmCore());
     gl.uniform4fv(ou.uHand, force.u);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, atlasTex); gl.uniform1i(ou.uAtlas, 0);
     gl.bindVertexArray(orn.vao); gl.drawArrays(gl.POINTS, 0, orn.count);
@@ -1980,7 +2073,8 @@ function render() {
   gl.uniform1f(u.uSize, 0.105 * clamp(density, 0.6, 1.8));
   gl.uniform1f(u.uBright, cfg.glow * clamp(Math.pow(22000 / Math.max(4000, cfg.particles), 0.35), 0.6, 1.6) * fx.bright);
   gl.uniform1f(u.uGather, fx.gather); gl.uniform1f(u.uReveal, fx.reveal); gl.uniform1f(u.uSwirl, fx.swirl);
-  gl.uniform3fv(u.uGatherC, FILM_CORE);
+  gl.uniform1f(u.uPour, fx.pour); gl.uniform1f(u.uRibLock, fx.ribLock); gl.uniform1f(u.uRibDraw, fx.ribDraw);
+  gl.uniform3fv(u.uGatherC, filmCore());
   gl.uniform1f(u.uMaxPt, Math.min(MAXPT, 64 * PR));
   gl.uniform1f(u.uBeat, app.beat || 0);
   gl.uniform4fv(u.uHand, force.u);
@@ -1995,16 +2089,17 @@ function render() {
     gl.useProgram(simpleProg.p);
     gl.uniformMatrix4fv(su.uProj, false, projMat); gl.uniformMatrix4fv(su.uView, false, viewMat);
     gl.uniform1f(su.uTime, t); gl.uniform1f(su.uFocal, focal); gl.uniform1f(su.uMode, 0);
+    const flake = cfg.topper !== 'star';
     const sc = tw * (1 + 0.06 * Math.sin(t * 2.4));
-    const m = modelMat(0, geo.H / 2 + 1.0, 0, app.az + Math.sin(t * 0.9) * 0.55, 0, Math.sin(t * 0.7) * 0.06, sc, sc);
+    const m = modelMat(0, geo.H / 2 + 1.0, 0, app.az + Math.sin(t * 0.9) * (flake ? 0.35 : 0.55), 0, flake ? t * 0.25 : Math.sin(t * 0.7) * 0.06, sc, sc);
     m[8] *= sc; m[9] *= sc; m[10] *= sc;
     gl.uniformMatrix4fv(su.uModel, false, m);
-    gl.uniform1f(su.uSize, 0.11); gl.uniform1f(su.uAlpha, 1.1 * cfg.glow); gl.uniform1f(su.uMaxPt, Math.min(MAXPT, 40 * PR));
+    gl.uniform1f(su.uSize, flake ? 0.06 : 0.11); gl.uniform1f(su.uAlpha, (flake ? 0.42 : 1.1) * cfg.glow); gl.uniform1f(su.uMaxPt, Math.min(MAXPT, 40 * PR));
     gl.uniform3fv(su.uColor, hex3(cfg.star));
     gl.bindVertexArray(star.vao); gl.drawArrays(gl.POINTS, 0, star.count);
     // halo
     gl.uniformMatrix4fv(su.uModel, false, modelMat(0, geo.H / 2 + 1.0, 0, 0, 0, 0, 1, 1));
-    gl.uniform1f(su.uSize, 5.5 * tw); gl.uniform1f(su.uAlpha, 0.55 * tw * (0.85 + 0.15 * Math.sin(t * 3))); gl.uniform1f(su.uMaxPt, MAXPT);
+    gl.uniform1f(su.uSize, (flake ? 4.2 : 5.5) * tw); gl.uniform1f(su.uAlpha, (flake ? 0.3 : 0.55) * tw * (0.85 + 0.15 * Math.sin(t * 3))); gl.uniform1f(su.uMaxPt, MAXPT);
     gl.bindVertexArray(glowPt.vao); gl.drawArrays(gl.POINTS, 0, 1);
   }
 
@@ -2014,7 +2109,7 @@ function render() {
     gl.uniformMatrix4fv(su.uProj, false, projMat); gl.uniformMatrix4fv(su.uView, false, viewMat);
     gl.uniformMatrix4fv(su.uModel, false, IDENT);
     gl.uniform1f(su.uTime, t); gl.uniform1f(su.uFocal, focal); gl.uniform1f(su.uMode, 1);
-    gl.uniform1f(su.uSize, 0.09); gl.uniform1f(su.uAlpha, 0.7 * fx.snow); gl.uniform1f(su.uMaxPt, Math.min(MAXPT, 14 * PR));
+    gl.uniform1f(su.uSize, 0.12); gl.uniform1f(su.uAlpha, 0.85 * fx.snow); gl.uniform1f(su.uMaxPt, Math.min(MAXPT, 16 * PR));
     gl.uniform3f(su.uColor, 0.95, 0.97, 1.0);
     gl.bindVertexArray(snow.vao); gl.drawArrays(gl.POINTS, 0, snow.count);
   }
@@ -2159,6 +2254,32 @@ function drawCard(ctx, rect, amt) {
   ctx.restore();
 }
 
+function drawTitle(ctx, rect, s, a) {
+  const below = cfg.titlePos !== 'above', glow = glowRGB();
+  const fs = Math.round((below ? 66 : 54) * s * fx.titleScale);
+  let y;
+  if (below) {
+    const rb = geo.R * 1.27 + 0.3; // the ribbon's widest loop, on the side facing the camera
+    const p = projTo([Math.sin(app.az) * rb, groundY(), Math.cos(app.az) * rb], rect, false);
+    y = Math.min(p ? p[1] + fs * 0.62 : rect.y + rect.h * 0.88, rect.y + rect.h - fs * 0.7 - barH(rect));
+  } else y = rect.y + rect.h * 0.075 + barH(rect) * 0.9;
+  const text = cfg.title.trim(), cx = rect.x + rect.w / 2, k = fx.write;
+  ctx.save();
+  ctx.font = `${fs}px ${SERIF}`;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const w = ctx.measureText(text).width, x0 = cx - w / 2 - fs * 0.3, xe = x0 + (w + fs * 0.6) * k;
+  if (k < 0.999) { ctx.beginPath(); ctx.rect(rect.x, rect.y, xe - rect.x, rect.h); ctx.clip(); } // written left to right
+  ctx.globalAlpha = Math.min(1, a);
+  ctx.fillStyle = titleFill();
+  ctx.shadowColor = `rgba(${glow},.9)`; ctx.shadowBlur = 26 * s * fx.titleScale; ctx.fillText(text, cx, y);
+  ctx.shadowColor = 'rgba(255,255,255,.75)'; ctx.shadowBlur = 7 * s; ctx.fillText(text, cx, y); // a tighter second glow: neon
+  ctx.restore();
+  if (k > 0.002 && k < 0.999) { // the pen's tip
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    glowDot(ctx, xe, y + Math.sin(k * 40) * fs * 0.18, fs * 0.55, 0.85 * a, '255,255,255', glow);
+    ctx.restore();
+  }
+}
 function drawOverlay(ctx, cw, ch, rect, forRecord) {
   if (!forRecord) ctx.clearRect(0, 0, cw, ch);
   const vr = rect;
@@ -2167,19 +2288,12 @@ function drawOverlay(ctx, cw, ch, rect, forRecord) {
   const s = Math.min(rect.w, rect.h * 1.2) / 900;
   const cx = rect.x + rect.w / 2;
   const t = app.time;
-  const gold = '#ffe2a3';
   ctx.save();
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
 
-  // tree title (film mode: slams in when the star ignites)
+  // tree title: glowing script under the tree (film mode: written by hand once the tree stands)
   const tw = smooth(clamp((app.w[1] - 0.5) / 0.5, 0, 1)) * (1 - app.focus.amt) * (1 - app.cardAmt) * fx.title;
-  if (tw > 0.01 && cfg.title.trim()) {
-    ctx.globalAlpha = Math.min(1, tw * 0.92);
-    ctx.font = `${Math.round(54 * s * fx.titleScale)}px ${SERIF}`;
-    ctx.shadowColor = 'rgba(243,201,114,.75)'; ctx.shadowBlur = 22 * s * fx.titleScale;
-    ctx.fillStyle = gold;
-    ctx.fillText(cfg.title.trim(), cx, rect.y + rect.h * 0.075 + barH(vr) * 0.9);
-  }
+  if (tw > 0.01 && cfg.title.trim()) drawTitle(ctx, vr, s, tw);
   // heart caption
   const hw = smooth(clamp((app.w[2] - 0.55) / 0.45, 0, 1)) * (1 - app.focus.amt);
   if (hw > 0.01) {
@@ -2527,14 +2641,18 @@ function setMuted(m) {
 
 // ============================================================
 //  Film mode: the cinematic opening (and the full show).
-//  warp tunnel → big bang → the galaxy spirals into a tree → the star ignites
+//  snowflake comet → it spirals up the tree and becomes the topper → the tree pours down (or: warp tunnel → big bang → galaxy → tree)
 //  → (photos) → words → (heart) → card. Camera, captions, flashes, shock
 //  waves and sound effects all hang off one timeline, cut to the music.
 // ============================================================
 const FX0 = { gather: 0, reveal: 1, bg: 1, sky: 1, snow: 1, code: 1, photos: 1, star: 1, title: 1, titleScale: 1, bright: 1, swirl: 1,
-  zoom: 1, roll: 0, shake: 0, bars: 0, flash: 0, fade: 0, core: 0, flare: 0, vig: 0, warp: 0, lead: 0, portal: 0 };
+  zoom: 1, roll: 0, shake: 0, bars: 0, flash: 0, fade: 0, core: 0, flare: 0, vig: 0, warp: 0, lead: 0, portal: 0,
+  pour: 0, ribLock: 0, ribDraw: 1, write: 1 };
 const fx = { ...FX0, camH: 3.2, azVel: 0 };
 const FILM_CORE = [0, 0.6, 0];
+// where the film packs every particle together (the warp: mid-air; the comet: the topper)
+let lastCore = FILM_CORE;
+function filmCore() { const F = app.director && app.director.film; if (F) lastCore = F.core || FILM_CORE; return lastCore; }
 const easeOut = (x) => 1 - Math.pow(1 - x, 3);
 const easeIn = (x) => x * x * x;
 const EASE = { io: smooth, out: easeOut, in: easeIn };
@@ -2613,6 +2731,14 @@ const sfx = {
     const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + dur * 0.6); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     n.connect(bp); bp.connect(g); g.connect(audio.master); n.start(t); n.stop(t + dur + 0.05);
   },
+  // a crystal ting as the comet touches the snow
+  ting(i = 0) { const c = audio.ctx; if (!c) return; const t = c.currentTime, m = [91, 95, 98, 100, 103][i % 5]; tine(t, m, 0.11, 2.2); tine(t + 0.04, m + 12, 0.05, 1.6); },
+  // a rising arpeggio as it spirals up the tree
+  climb(dur) {
+    const c = audio.ctx; if (!c) return; const t = c.currentTime, notes = [79, 81, 84, 86, 88, 91, 93, 96, 98, 100, 103];
+    notes.forEach((m, i) => tine(t + (i / notes.length) * dur, m, 0.07, 1.2));
+    this.riser(dur, 0.08);
+  },
   chime(vol = 1) { const c = audio.ctx; if (!c) return; const t = c.currentTime; [84, 88, 91, 96, 100].forEach((m, i) => tine(t + i * 0.07, m, 0.12 * vol, 2.6)); },
   sparkle() { const c = audio.ctx; if (!c) return; const t = c.currentTime; [96, 100, 103, 108, 103, 108].forEach((m, i) => tine(t + i * 0.045, m, 0.06, 0.9)); },
   // a rising whistle as a firework shell goes up
@@ -2637,12 +2763,15 @@ const sfx = {
   },
 };
 
-// kind: 'short' (≈15 s, for Douyin), 'full' (≈30 s, with photos and the heart),
+// kind: 'short' (≈15 s), 'full' (≈30 s, with photos and the heart),
 //       'intro' (just the entrance, then the viewer takes over)
 // opt.auto: any key/click skips
+// the opening (cfg.intro): 'comet' (a snowflake comet hops across the snow, spirals up the tree drawing
+// its ribbon, becomes the topper, and the tree pours down from it) or 'warp' (a light races down a tunnel)
 function startFilm(kind, opt = {}) {
   ensureAudio();
   const short = kind !== 'full', intro = kind === 'intro';
+  const style = cfg.intro === 'warp' ? 'warp' : 'comet';
   const to = cfg.to.trim(), from = cfg.from.trim();
   const nPhotos = short ? 0 : Math.min(2, textures.length);
   // cut to the music: every hit after the bang lands on a beat
@@ -2651,10 +2780,17 @@ function startFilm(kind, opt = {}) {
   const B = song ? 60 / song.bpm : 60 / (+cfg.filmBpm || 120);
   const snap = (s) => Math.max(1, Math.round(s / B)) * B;
   const P = {};
-  P.bang = short ? 5.2 : 5.6; // the warp: one light races down a tunnel through space and time
-  P.gather = P.bang + 0.15 + snap(short ? 1.6 : 2.6);
-  P.ignite = P.gather + snap(short ? 2.8 : 4.2);
-  let at = P.ignite + (nPhotos ? snap(2.7) : snap(short ? 1.8 : 2.7));
+  if (style === 'warp') {
+    P.bang = short ? 5.2 : 5.6; // the warp: one light races down a tunnel through space and time
+    P.gather = P.bang + 0.15 + snap(short ? 1.6 : 2.6);
+    P.ignite = P.gather + snap(short ? 2.8 : 4.2);
+    P.stand = P.ignite; // the lit tree stands complete
+  } else {
+    P.hops = [0, 0.95, 1.8, 2.6]; P.helix = 3.25; P.top = 4.75; // touchdowns, the spiral, the top
+    P.ignite = P.top; P.pour = P.top + 0.12; P.pourEnd = P.pour + 1.9;
+    P.stand = P.top + snap(3.4); P.title = P.stand - 1.7;
+  }
+  let at = P.stand + (nPhotos ? snap(2.7) : snap(short ? 1.8 : 2.7));
   P.photos = at; const slot = snap(2.7); at += nPhotos * slot;
   P.words = at; at += snap(short ? 2.7 : 3.6);
   P.heart = !short && textures.length ? at : -1; if (P.heart >= 0) at += snap(3.4);
@@ -2662,17 +2798,27 @@ function startFilm(kind, opt = {}) {
   app.typeSpeed = short ? 40 : 28;
   const chars = [...cfg.message.trim()].length;
   at += Math.max(short ? 4.2 : 6, 1.0 + chars / app.typeSpeed + (from ? 1.0 : 0) + (short ? 1.6 : 2.8));
-  P.end = intro ? P.ignite + 2.4 : at;
+  P.end = intro ? P.stand + (style === 'warp' ? 2.4 : 2.2) : at;
 
   const S = [];
   const cue = (t, f) => { if (t >= 0 && t <= P.end) S.push([t, f]); };
-  cue(0, () => sfx.warp(P.bang));
-  cue(P.bang, () => { sfx.boom(1); if (cfg.music !== 'none') playMusic(true); });
-  cue(P.gather - 0.5, () => sfx.whoosh(2.2, 0.2));
-  cue(P.gather, () => { app.wSpeed = short ? 0.62 : 0.48; setShape('tree'); });
-  cue(P.gather + (short ? 2.0 : 2.8), () => sfx.sparkle());
-  cue(P.ignite - 0.7, () => sfx.riser(0.7, 0.14));
-  cue(P.ignite, () => { sfx.boom(0.55); sfx.chime(); });
+  if (style === 'warp') {
+    cue(0, () => sfx.warp(P.bang));
+    cue(P.bang, () => { sfx.boom(1); if (cfg.music !== 'none') playMusic(true); });
+    cue(P.gather - 0.5, () => sfx.whoosh(2.2, 0.2));
+    cue(P.gather, () => { app.wSpeed = short ? 0.62 : 0.48; setShape('tree'); });
+    cue(P.gather + (short ? 2.0 : 2.8), () => sfx.sparkle());
+    cue(P.ignite - 0.7, () => sfx.riser(0.7, 0.14));
+    cue(P.ignite, () => { sfx.boom(0.55); sfx.chime(); });
+  } else {
+    cue(0, () => sfx.whoosh(1.1, 0.1));
+    for (let i = 1; i < P.hops.length; i++) cue(P.hops[i], () => { sfx.ting(i - 1); cometSplash(F.hops[i - 1].b); });
+    cue(P.helix, () => { sfx.ting(3); cometSplash(F.hops[F.hops.length - 1].b); sfx.climb(P.top - P.helix); });
+    cue(P.top, () => { sfx.chime(); sfx.boom(0.3); if (cfg.music !== 'none') playMusic(true); });
+    cue(P.pour + 0.05, () => sfx.whoosh(1.9, 0.13));
+    cue(P.pourEnd - 0.3, () => sfx.sparkle());
+    cue(P.title + 0.2, () => sfx.sparkle());
+  }
   for (let i = 0; i < nPhotos; i++) {
     const t = P.photos + i * slot;
     cue(t, () => { focusNext(); sfx.whoosh(0.6, 0.14); });
@@ -2691,8 +2837,8 @@ function startFilm(kind, opt = {}) {
   S.sort((a, b) => a[0] - b[0]);
 
   const mid = (a, b, f) => a + (b - a) * f;
-  const F = {
-    kind, P,
+  const F = style === 'comet' ? cometFilm(kind, P, intro, nPhotos, slot, to) : {
+    kind, P, style, core: FILM_CORE,
     popAt: P.gather + (short ? 2.0 : 2.8),
     caps: [
       { a: 0.5, b: 2.5, text: to ? `For ${to}` : 'Christmas Eve', script: true, size: 0.9, y: 0.76 },
@@ -2727,17 +2873,102 @@ function startFilm(kind, opt = {}) {
   }
   releaseFocus();
   app.wSpeed = 0.62;
-  setShape('scatter'); app.w = [1, 0, 0, 0];
+  fxp.bursts.length = 0; fxp.blooms.length = 0; // a clean sky for the opening
+  // the director first, so the shape change below plays none of the usual flourishes
+  app.director = { t0: app.time, steps: S, i: 0, auto: !!opt.auto, handSkip: false, hold: false, film: F };
+  if (style === 'warp') { setShape('scatter'); app.w = [1, 0, 0, 0]; buildWarp(); }
+  else { setShape('tree'); app.w = [0, 1, 0, 0]; app.az = 0.3; } // the tree is there from the start, hidden: it pours down later
   app.focus.next = 0;
   stopMusic();
-  buildWarp();
-  app.director = { t0: app.time, steps: S, i: 0, auto: !!opt.auto, handSkip: false, hold: false, film: F };
   filmFx(app.director);
+}
+// the comet opening's script: the flight, the touchdowns, the camera
+function cometFilm(kind, P, intro, nPhotos, slot, to) {
+  const gy = groundY(), R = geo.R, H = geo.H;
+  const pts = [[-2.9 * R, H * 0.62, -1.8 * R], [1.3 * R, gy, 0.75 * R], [-1.45 * R, gy, 0.25 * R], [0.95 * R, gy, -0.85 * R], ribbonAt(0)];
+  const hops = [2.4, 4.4, 3.8, 2.4].map((h, i) => ({ t0: P.hops[i], t1: i < 3 ? P.hops[i + 1] : P.helix, a: pts[i], b: pts[i + 1], h }));
+  const F = {
+    kind, P, style: 'comet', hops,
+    core: [0, H / 2 + 1, 0], // the tree pours down from the topper
+    popAt: P.pourEnd - 0.3,
+    ripples: [...hops.map((h) => [h.t1, [h.b[0], gy, h.b[2]], 2.6, R * 0.72]), [P.pourEnd - 0.55, [0, gy, 0], 3.4, R * 2.6]],
+    caps: [
+      ...(to ? [{ a: 0.35, b: 2.9, text: `For ${to}`, script: true, size: 0.9, y: 0.13 }] : []),
+      ...(nPhotos ? [{ a: P.photos + 0.3, b: P.words - 0.3, text: 'and all of our little moments', y: 0.9, size: 0.8 }] : []),
+    ],
+    rings: [
+      { t: P.top, pos: 'star', life: 1.2, max: 0.4, a: 0.8 },
+      { t: P.words, pos: [0, 1.3, 0], life: 1.2, max: 0.8, a: 0.6 },
+      ...(P.heart >= 0 ? [{ t: P.heart, pos: [0, 1, 0], life: 1.2, max: 0.6, a: 0.5 }] : []),
+    ],
+    flashes: [[P.top, 0.3, 6], [P.words, 0.4, 7], [P.card, 0.18, 5], [P.heart, 0.25, 7],
+      ...Array.from({ length: nPhotos }, (_, i) => [P.photos + i * slot, 0.2, 9])].filter((f) => f[0] >= 0),
+    shakes: [[P.top, 0.2, 6], [P.words, 0.35, 6]],
+    zoom: [[0, 1.24], [P.helix, 1.14], [P.top, 1.06], [P.stand, 1.0], [P.end, 1.0]],
+    camH: [[0, 8.5], [P.helix - 0.3, 6.0], [P.top, 3.0, 'out'], [P.pourEnd, 4.2], [P.stand + 1, 3.2], [P.end, 3.2]],
+    azVel: [[0, 0.16], [P.helix, 0.2], [P.top, 0.32], [P.pourEnd, 0.14], [P.stand + 1, 0.1], [P.end, 0.06]],
+    roll: [[0, 0]], bars: [[0, 0]], fade: [[0, 0]],
+  };
+  if (intro) { F.flashes = F.flashes.filter((f) => f[0] < P.words); F.shakes = F.shakes.filter((f) => f[0] < P.words); F.rings = F.rings.filter((w) => w.t < P.words); }
+  return F;
+}
+// how far up the ribbon the comet has spiralled
+function cometS(F, el) { const u = seg(el, F.P.helix, F.P.top - 0.15); return u * u * (3 - 2 * u) * 0.6 + u * 0.4; }
+// the comet's position: hops across the snow, the spiral up the ribbon, the last leap to the top
+function cometPos(F, el, out = [0, 0, 0]) {
+  const P = F.P;
+  if (el < P.helix) {
+    let i = F.hops.length - 1;
+    while (i > 0 && el < F.hops[i].t0) i--;
+    const h = F.hops[i], u = seg(el, h.t0, h.t1);
+    for (let k = 0; k < 3; k++) out[k] = lerp(h.a[k], h.b[k], u);
+    out[1] += h.h * 4 * u * (1 - u);
+    return out;
+  }
+  if (el < P.top - 0.15) return ribbonAt(cometS(F, el), out);
+  const u = easeOut(seg(el, P.top - 0.15, P.top)), a = ribbonAt(1);
+  out[0] = lerp(a[0], 0, u); out[1] = lerp(a[1], geo.H / 2 + 1, u); out[2] = lerp(a[2], 0, u);
+  return out;
+}
+// snow kicked up where the comet lands
+function cometSplash(pos) {
+  const c = projTo(pos, null, false); if (!c) return;
+  const S = app.stage.h / 900;
+  for (let i = 0; i < 46; i++) {
+    const a = -Math.PI / 2 + rnd(-1.25, 1.25), v = rnd(60, 230) * S;
+    spark({ x: c[0] / PR + rnd(-14, 14) * S, y: c[1] / PR, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 0, max: rnd(0.7, 1.5), size: rnd(0.8, 2.2) * S,
+      col: Math.random() < 0.5 ? '#ffffff' : '#bfe6ff', drag: 2.2, g: 160, tw: Math.random() * 10, glitter: Math.random() < 0.6 });
+  }
+}
+function cometFx(F, P, el) {
+  fx.warp = fx.lead = fx.portal = fx.core = 0;
+  fx.pour = 1;
+  fx.gather = el < P.pour ? 1 : 1 - seg(el, P.pour, P.pourEnd);
+  fx.reveal = el < P.top - 0.04 ? 0 : 1;
+  fx.ribLock = el < P.pourEnd + 0.3 ? 1 : 0;
+  fx.ribDraw = el < P.helix ? -0.02 : el < P.top - 0.15 ? cometS(F, el) : 1;
+  fx.bg = 1;
+  fx.sky = 0.6 + 0.4 * smooth(seg(el, P.top, P.top + 1.5));
+  fx.snow = 0.45 + 0.55 * smooth(seg(el, P.pour, P.pourEnd + 1.2));
+  fx.code = smooth(seg(el, P.stand, P.stand + 1.4)) * 0.85;
+  fx.photos = smooth(seg(el, F.popAt, F.popAt + 0.5));
+  const settle = seg(el, P.ignite + 0.22, P.ignite + 1.4);
+  fx.star = el < P.ignite ? 0 : easeOut(seg(el, P.ignite, P.ignite + 0.22)) * (1 + 0.7 * (1 - easeOut(settle)));
+  fx.title = el < P.title ? 0 : 1; fx.titleScale = 1; fx.write = seg(el, P.title, P.title + 2.2);
+  fx.flare = el < P.ignite ? 0 : 0.1 + 0.5 * pulse(el, P.ignite, 1.8);
+  fx.bright = 1 + 0.35 * pulse(el, P.top, 2.0) + 0.3 * pulse(el, P.words, 3);
+  fx.swirl = 1;
+  fx.zoom = curve(el, F.zoom); fx.camH = curve(el, F.camH); fx.azVel = curve(el, F.azVel); fx.roll = curve(el, F.roll);
+  fx.flash = F.flashes.reduce((s, [t, a, k]) => s + a * pulse(el, t, k), 0);
+  fx.shake = F.shakes.reduce((s, [t, a, k]) => s + a * pulse(el, t, k), 0);
+  fx.bars = curve(el, F.bars); fx.fade = curve(el, F.fade); fx.vig = 1;
 }
 function filmEl(d) { return d.hold ? 0 : app.time - d.t0; }
 // every film effect at this moment of the timeline
 function filmFx(d) {
   const F = d.film, P = F.P, el = filmEl(d);
+  if (F.style === 'comet') return cometFx(F, P, el);
+  fx.pour = 0; fx.ribLock = 0; fx.ribDraw = 1; fx.write = 1;
   fx.gather = el < P.bang ? 1 : Math.pow(1 - seg(el, P.bang, P.bang + 1.6), 3);
   fx.reveal = el < P.bang ? 0 : 1;
   fx.core = 0;
@@ -2811,13 +3042,80 @@ function glowDot(ctx, x, y, rad, a, inner = '255,255,255', outer = '255,200,120'
   g.addColorStop(0, `rgba(${inner},${a})`); g.addColorStop(0.2, `rgba(${outer},${a * 0.7})`); g.addColorStop(1, `rgba(${outer},0)`);
   ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, rad, 0, Math.PI * 2); ctx.fill();
 }
-// below the titles: the energy core, the meteor, shock waves, the star's lens flare
+// pixels per world unit at a point (0 if behind the camera)
+function projScale(p) {
+  const v = viewMat, z = v[2] * p[0] + v[6] * p[1] + v[10] * p[2] + v[14];
+  return z < -0.01 ? projMat[5] * 0.5 * innerHeight * PR / -z : 0;
+}
+// a circle lying on the snow, seen in perspective
+function groundRing(ctx, c, rad, a, lw) {
+  ctx.beginPath();
+  for (let i = 0; i <= 56; i++) {
+    const t = i / 56 * Math.PI * 2, p = projTo([c[0] + Math.cos(t) * rad, c[1], c[2] + Math.sin(t) * rad], null, false);
+    if (!p) return;
+    if (i) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]);
+  }
+  ctx.lineWidth = lw * 4; ctx.strokeStyle = `rgba(110,180,255,${a * 0.2})`; ctx.stroke();
+  ctx.lineWidth = lw; ctx.strokeStyle = `rgba(235,246,255,${a})`; ctx.stroke();
+}
+function ripple(ctx, c, age, life, maxR) {
+  const k = age / life, sc = projScale(c);
+  if (!sc) return;
+  const lw = Math.max(1.2, 0.07 * sc);
+  for (let j = 0; j < 3; j++) {
+    const kk = clamp(k * 1.25 - j * 0.1, 0, 1);
+    if (kk > 0) groundRing(ctx, c, maxR * (0.12 + 0.88 * easeOut(kk)) * (1 - j * 0.22), Math.pow(1 - k, 1.4) * (1 - j * 0.28), lw * (1 - j * 0.25));
+  }
+  if (age < 0.5) { const p = projTo(c, null, false); if (p) glowDot(ctx, p[0], p[1], sc * 1.4 * (0.6 + age), 0.9 * (1 - age / 0.5), '255,255,255', '140,200,255'); }
+}
+// the comet's sprite: a six-armed snowflake, painted once
+let flakeImg = null;
+function flakeSprite() {
+  if (flakeImg) return flakeImg;
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const x = c.getContext('2d'); x.translate(64, 64);
+  x.strokeStyle = '#fff'; x.lineCap = 'round'; x.shadowColor = 'rgba(170,220,255,1)'; x.shadowBlur = 10;
+  for (let k = 0; k < 6; k++) {
+    x.save(); x.rotate(k * Math.PI / 3);
+    x.lineWidth = 4.5; x.beginPath(); x.moveTo(0, 0); x.lineTo(0, -54); x.stroke();
+    x.lineWidth = 3.2;
+    for (const [d, l] of [[22, 15], [36, 11], [46, 6]]) { x.beginPath(); x.moveTo(0, -d); x.lineTo(-l * 0.87, -d - l * 0.5); x.moveTo(0, -d); x.lineTo(l * 0.87, -d - l * 0.5); x.stroke(); }
+    x.restore();
+  }
+  x.fillStyle = '#fff'; x.beginPath(); x.arc(0, 0, 7, 0, Math.PI * 2); x.fill();
+  return (flakeImg = c);
+}
+function drawComet(ctx, r, F, el) {
+  const P = F.P;
+  for (const [t, c, life, R] of F.ripples) { const age = el - t; if (age >= 0 && age < life) ripple(ctx, c, age, life, R); }
+  const a = 1 - seg(el, P.top - 0.02, P.top + 0.2);
+  if (a <= 0.01) return;
+  // the trail: where it was a moment ago
+  const pts = [];
+  for (let i = 0; i < 44; i++) { const tt = el - i * 0.016; if (tt < 0) break; const p = projTo(cometPos(F, tt), r, false); if (!p) break; pts.push(p); }
+  ctx.lineCap = 'round';
+  for (let i = 1; i < pts.length; i++) {
+    const k = 1 - i / pts.length;
+    ctx.beginPath(); ctx.moveTo(pts[i - 1][0], pts[i - 1][1]); ctx.lineTo(pts[i][0], pts[i][1]);
+    ctx.strokeStyle = `rgba(140,200,255,${0.16 * k * a})`; ctx.lineWidth = Math.max(1, 10 * k * PR); ctx.stroke();
+    ctx.strokeStyle = `rgba(240,250,255,${0.7 * k * a})`; ctx.lineWidth = Math.max(1, 2.4 * k * PR); ctx.stroke();
+  }
+  const cp = cometPos(F, el), p = projTo(cp, r, false);
+  if (!p) return;
+  const size = clamp(1.5 * projScale(cp), 18 * PR, 90 * PR);
+  glowDot(ctx, p[0], p[1], size * 1.5, 0.5 * a, '235,246,255', '110,175,255');
+  ctx.save(); ctx.globalAlpha = a; ctx.translate(p[0], p[1]); ctx.rotate(el * 2.4);
+  ctx.drawImage(flakeSprite(), -size / 2, -size / 2, size, size);
+  ctx.restore();
+}
+// below the titles: the comet, the energy core, shock waves, the star's lens flare
 function drawFilmUnder(ctx, r, forRecord) {
   const d = app.director, F = d && d.film;
   if (!F) return;
   const el = filmEl(d), H = r.h;
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
+  if (F.style === 'comet') drawComet(ctx, r, F, el);
   const core = projTo(FILM_CORE, r, forRecord) || [r.x + r.w / 2, r.y + r.h / 2];
   if (fx.core > 0.01) {
     const rad = H * (0.02 + 0.07 * fx.core) * (1 + 0.12 * Math.sin(el * 11));
@@ -2855,7 +3153,7 @@ function drawFilmUnder(ctx, r, forRecord) {
     const p = projTo(w.pos === 'star' ? [0, geo.H / 2 + 1, 0] : w.pos, r, forRecord);
     if (!p) continue;
     const k = age / w.life, R = easeOut(k) * w.max * H, a = Math.pow(1 - k, 1.6) * w.a;
-    ctx.strokeStyle = `rgba(255,226,165,${a})`; ctx.lineWidth = Math.max(1, H * 0.012 * (1 - k));
+    ctx.strokeStyle = `rgba(${glowRGB()},${a})`; ctx.lineWidth = Math.max(1, H * 0.012 * (1 - k));
     ctx.beginPath(); ctx.arc(p[0], p[1], R, 0, Math.PI * 2); ctx.stroke();
     ctx.strokeStyle = `rgba(150,205,255,${a * 0.5})`; ctx.lineWidth = Math.max(1, H * 0.004 * (1 - k));
     ctx.beginPath(); ctx.arc(p[0], p[1], R * 0.78, 0, Math.PI * 2); ctx.stroke();
@@ -2866,9 +3164,10 @@ function drawFilmUnder(ctx, r, forRecord) {
       const a = fx.flare * (0.88 + 0.12 * Math.sin(el * 7));
       const L = r.w * (0.22 + 0.55 * a), hh = Math.max(1.5, H * 0.0045 * (0.6 + a));
       const lg = ctx.createLinearGradient(sp[0] - L, 0, sp[0] + L, 0);
-      lg.addColorStop(0, 'rgba(255,220,160,0)'); lg.addColorStop(0.5, `rgba(255,238,200,${0.9 * a})`); lg.addColorStop(1, 'rgba(255,220,160,0)');
+      const gc = glowRGB();
+      lg.addColorStop(0, `rgba(${gc},0)`); lg.addColorStop(0.5, `rgba(${gc},${0.9 * a})`); lg.addColorStop(1, `rgba(${gc},0)`);
       ctx.fillStyle = lg; ctx.fillRect(sp[0] - L, sp[1] - hh / 2, L * 2, hh);
-      glowDot(ctx, sp[0], sp[1], H * 0.06 * (0.5 + a), 0.55 * a);
+      glowDot(ctx, sp[0], sp[1], H * 0.06 * (0.5 + a), 0.55 * a, '255,255,255', gc);
       // lens ghosts, mirrored through the middle of the frame
       const cx = r.x + r.w / 2, cy = r.y + r.h / 2;
       for (const [f, rr, c] of [[0.55, 0.022, '255,210,140'], [0.95, 0.04, '150,200,255'], [1.3, 0.016, '255,170,210']]) {
@@ -2887,8 +3186,8 @@ function drawCaption(ctx, r, c, el) {
   ctx.globalAlpha = a; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.font = c.script ? `${Math.round(fs * 1.5)}px ${SERIF}` : `italic 500 ${Math.round(fs)}px ${KAI}`;
   if ('letterSpacing' in ctx) ctx.letterSpacing = `${Math.round(fs * (0.12 + 0.4 * (1 - easeOut(ain))))}px`; // letters drift together as it appears
-  ctx.shadowColor = 'rgba(243,201,114,.9)'; ctx.shadowBlur = fs * 0.6;
-  ctx.fillStyle = '#fff1d0';
+  ctx.shadowColor = `rgba(${glowRGB()},.9)`; ctx.shadowBlur = fs * 0.6;
+  ctx.fillStyle = titleFill();
   const bf = barFrac(r.w, r.h) * r.h; // placed inside the picture, between the black bars
   const y = r.y + bf + (r.h - 2 * bf) * (c.y || 0.84) + (1 - easeOut(ain)) * fs * 0.5 - aout * fs * 0.3;
   ctx.fillText(c.text, r.x + r.w / 2, y, r.w * 0.9);
@@ -3081,7 +3380,7 @@ function frame(now) {
 // ============================================================
 //  Editor UI
 // ============================================================
-const REBUILD_SHAPE = new Set(['particles', 'height', 'width', 'lights', 'ribbon', 'leafA', 'leafB', 'lightsStyle', 'star']);
+const REBUILD_SHAPE = new Set(['particles', 'height', 'width', 'lights', 'ribbon', 'ribbonTurns', 'leafA', 'leafB', 'lightsStyle', 'star']);
 const REBUILD_TEXT = new Set(['particleText', 'font']);
 let shapeTimer = 0, textTimer = 0, texTimer = 0;
 function onChange(k) {
@@ -3092,14 +3391,16 @@ function onChange(k) {
   if (k === 'snow') buildSnow();
   if (k === 'particleText' || k === 'font') setShape('words');
   if (k === 'message') { setShape('card'); app.cardSince = app.time - 1 - [...cfg.message].length / app.typeSpeed; }
-  if (k === 'title') setShape('tree');
+  if (k === 'title' || k === 'titlePos') setShape('tree');
+  if (k === 'topper') { buildStar(); setShape('tree'); }
+  if (k === 'intro') toast('Press ▶ Preview to watch the opening');
   if (k === 'signoff' || k === 'from') { setShape('card'); app.cardSince = app.time - 1 - [...cfg.message].length / app.typeSpeed; }
   if (k === 'music' && cfg.music === 'custom' && !cfg.musicData) $('#musicIn').click();
   if (k === 'music') showMusicName();
   if (['leafA', 'leafB', 'star', 'bg'].includes(k)) { cfg.theme = 'custom'; renderThemes(); }
   saveSoon();
 }
-const fmtVal = { particles: (v) => (v / 1000).toFixed(0) + 'k', height: (v) => Math.round(v * 100) + '%', width: (v) => Math.round(v * 100) + '%', photoSize: (v) => Math.round(v * 100) + '%', spin: (v) => v.toFixed(2), glow: (v) => Math.round(v * 100) + '%', bloom: (v) => Math.round(v * 100) + '%' };
+const fmtVal = { particles: (v) => (v / 1000).toFixed(0) + 'k', height: (v) => Math.round(v * 100) + '%', width: (v) => Math.round(v * 100) + '%', photoSize: (v) => Math.round(v * 100) + '%', spin: (v) => v.toFixed(2), ribbonTurns: (v) => v.toFixed(1), glow: (v) => Math.round(v * 100) + '%', bloom: (v) => Math.round(v * 100) + '%' };
 function paintRange(el) {
   const p = ((el.value - el.min) / (el.max - el.min)) * 100;
   el.style.setProperty('--p', p + '%');
@@ -3364,7 +3665,7 @@ async function boot() {
   if (GIFT) {
     cfg = Object.assign(structuredClone(DEFAULTS), GIFT);
   } else {
-    try { const saved = await store.get('cfg'); if (saved) cfg = Object.assign(structuredClone(DEFAULTS), saved); } catch (e) { /* first visit */ }
+    try { const saved = await store.get('cfg'); if (saved) cfg = Object.assign(structuredClone(DEFAULTS), saved.styleVer === DEFAULTS.styleVer ? saved : keepContent(saved)); } catch (e) { /* first visit */ }
   }
   if (!FONTS[cfg.font]) cfg.font = 'script';
   bindInputs(); syncInputs();

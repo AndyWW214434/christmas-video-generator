@@ -36,7 +36,8 @@ A glowing 3D particle tree (WebGL2, ~22,000 particles with bloom) that the recip
 
 - Up to 30 photos hang on the tree as polaroids
 - No camera? Keys `1`–`5`, `Space` (photo), `B` (fireworks), `W` (mouse wand), or the toolbar
-- Export a **single-file gift**: one HTML page to send. It opens with a sci-fi warp: a single light races down a tunnel through space and time, bursts into a galaxy and spirals into your tree
+- A frozen crystal look by default: icy blue-white particles, a fine glowing spiral ribbon, a snowflake on top, falling snow and *Merry Christmas* hand-written under the tree. Theme, colours, particle count, size, ribbon turns, snow, spin, brightness and bloom are all adjustable
+- Export a **single-file gift**: one HTML page to send. It opens with a snowflake comet that hops across the snow leaving ripples, spirals up the tree drawing its ribbon, becomes the topper, and the tree pours down from it (or pick the warp-tunnel opening instead)
 - Hand tracking uses MediaPipe Gesture Recognizer, running locally in the browser; camera video never leaves the device
 
 ## Privacy
