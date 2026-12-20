@@ -17,6 +17,28 @@ Create a personalized, cinematic Christmas greeting video — with music — rig
 
 The animation is a deterministic canvas scene (snowfall, a 3D particle tree or a classic tree with twinkling lights, a star that ignites, a moonlit village, a shooting star and handwritten-style title reveals), so the live preview and the exported video match frame for frame.
 
+## ✋ Starlight Tree (gesture-controlled)
+
+**▶ https://andyww214434.github.io/christmas-video-generator/tree/**
+
+A glowing 3D particle tree (WebGL2, ~22,000 particles with bloom) that the recipient controls with their hands through the webcam:
+
+| Gesture | What happens |
+| --- | --- |
+| ✊ Fist | Gather into the tree |
+| 🖐 Open palm | Burst into a spiral galaxy |
+| ✌️ Peace sign | Spell your words in particles (with fireworks) |
+| 👍 Thumbs up | Open the card, with your photos and handwritten message |
+| 🤟 Love-you sign | A heart with the main photo in the middle |
+| ☝️ Point | Magic wand: your fingertip trails sparkles |
+| 🤏 Pinch | Pull a photo off the tree |
+| 👋 Move your hand | Spin the tree and part the stars like a force field |
+
+- Up to 30 photos hang on the tree as polaroids
+- No camera? Keys `1`–`5`, `Space` (photo), `B` (fireworks), `W` (mouse wand), or the toolbar
+- Export a **single-file gift** (one HTML page to send) or record a **cinematic video** (16:9 or 9:16, about 15 s or 30 s)
+- Hand tracking uses MediaPipe Gesture Recognizer, running locally in the browser; camera video never leaves the device
+
 ## Privacy
 
 Everything runs locally in your browser. No uploads, no accounts, no tracking.

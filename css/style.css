@@ -56,6 +56,38 @@ a { color: inherit; }
   transition: color .2s, border-color .2s, background .2s;
 }
 .gh-link:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.2); }
+.top-actions { display: flex; align-items: center; gap: 10px; }
+.tree-link {
+  display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-size: 13.5px; font-weight: 600;
+  padding: 8px 10px 8px 14px; border-radius: 999px; color: var(--text);
+  border: 1px solid rgba(242, 205, 107, 0.45); background: linear-gradient(140deg, rgba(242, 205, 107, 0.16), rgba(242, 205, 107, 0.04));
+  box-shadow: 0 0 24px rgba(242, 205, 107, 0.16); transition: box-shadow .2s, border-color .2s, transform .2s;
+}
+.tree-link:hover { border-color: var(--gold); box-shadow: 0 0 34px rgba(242, 205, 107, 0.32); transform: translateY(-1px); }
+.tl-hand { display: inline-block; animation: wave 2.6s ease-in-out infinite; transform-origin: 70% 80%; }
+.tl-new { font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #2a1c05; background: var(--gold); padding: 2px 7px; border-radius: 999px; }
+@keyframes wave { 0%, 60%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(16deg); } 20%, 40% { transform: rotate(-8deg); } }
+.tree-promo {
+  display: flex; align-items: center; gap: 14px; max-width: 680px; margin: 22px auto 0; padding: 12px 16px 12px 14px; text-align: left;
+  text-decoration: none; color: var(--text); border-radius: 16px; border: 1px solid rgba(242, 205, 107, 0.28);
+  background: linear-gradient(100deg, rgba(20, 40, 32, 0.75), rgba(26, 22, 40, 0.75)); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  transition: border-color .2s, transform .2s;
+}
+.tree-promo:hover { border-color: rgba(242, 205, 107, 0.6); transform: translateY(-1px); }
+.tp-orb {
+  flex: none; width: 38px; height: 38px; border-radius: 50%;
+  background: radial-gradient(circle at 50% 30%, #fff6d8 0 6%, transparent 7%), conic-gradient(from 200deg at 50% 70%, transparent 0 145deg, #3fe08f 150deg 210deg, transparent 215deg), radial-gradient(circle, rgba(63, 224, 143, .35), transparent 70%);
+  box-shadow: 0 0 22px rgba(63, 224, 143, 0.35); animation: orb 4s ease-in-out infinite;
+}
+@keyframes orb { 50% { box-shadow: 0 0 34px rgba(242, 205, 107, 0.45); } }
+.tp-text { font-size: 14px; color: var(--muted); line-height: 1.45; }
+.tp-text b { color: var(--text); font-weight: 650; }
+.tp-go { flex: none; font-size: 13.5px; font-weight: 700; color: var(--gold); white-space: nowrap; }
+@media (max-width: 560px) {
+  .gh-link span { display: none; }
+  .tree-promo { flex-wrap: wrap; }
+  .tp-go { margin-left: 52px; }
+}
 .gh-link svg { width: 16px; height: 16px; }
 
 /* Hero */
