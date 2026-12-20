@@ -54,6 +54,7 @@
       tree: ['#36955a', '#1a5c3d', '#0b3324'],
       gifts: [['#c62a3a', '#f4cf6e'], ['#1f5fae', '#f4f4f4'], ['#f4cf6e', '#c62a3a'], ['#2f8a57', '#f4f4f4']],
       bokeh: ['#ffd98a', '#7fd1ff', '#ffffff'], aurora: null, moon: true,
+      pt: { body: ['#6dffb0', '#2fd47f', '#c8ffe2', '#ffd98a'], ribbon: ['#ffe6a8', '#ffffff'], glow: '#3fe08f' },
     },
     crimson: {
       name: 'Crimson & Gold',
@@ -66,6 +67,7 @@
       tree: ['#2f8250', '#175436', '#0a2e1f'],
       gifts: [['#f2c95e', '#8b0f22'], ['#f6f1ea', '#c62a3a'], ['#1e6b45', '#f2c95e'], ['#8b0f22', '#f2c95e']],
       bokeh: ['#ffd27a', '#ffb347', '#fff0c2'], aurora: null, moon: true,
+      pt: { body: ['#ffc861', '#ff9a3c', '#fff0c8', '#ff5a5a'], ribbon: ['#fff6dc', '#ffd27a'], glow: '#ffb347' },
     },
     aurora: {
       name: 'Northern Lights',
@@ -78,6 +80,7 @@
       tree: ['#2f8267', '#165446', '#08302a'],
       gifts: [['#e9f3f7', '#5fc8de'], ['#3a5ba8', '#e9f3f7'], ['#7a5cff', '#ffffff'], ['#5fc8de', '#ffffff']],
       bokeh: ['#c6f8ff', '#a6ffcf', '#ffffff'], aurora: [[70, 255, 170], [130, 120, 255], [0, 220, 255]], moon: false,
+      pt: { body: ['#5effd6', '#3fc8ff', '#dcfff6', '#a88bff'], ribbon: ['#ffffff', '#c9b8ff'], glow: '#3fe8d0' },
     },
     plum: {
       name: 'Sugarplum',
@@ -90,6 +93,7 @@
       tree: ['#328365', '#1a5245', '#0d2f2a'],
       gifts: [['#e85d9a', '#ffe9b8'], ['#f7c4a9', '#7e3665'], ['#f6eef6', '#e85d9a'], ['#b48ae0', '#ffe9b8']],
       bokeh: ['#ffd1e8', '#ffe9b8', '#f6a6c8'], aurora: null, moon: true,
+      pt: { body: ['#ff8fca', '#ffb8dc', '#fff0f6', '#ffd89a'], ribbon: ['#ffffff', '#ffe2a8'], glow: '#ff7fbf' },
     },
   };
 
@@ -121,6 +125,7 @@
   const lightSprite = (hex) => radialSprite('L' + hex, [[0, 'rgba(255,255,255,1)'], [0.06, rgba(hex, 1)], [0.16, rgba(hex, 0.55)], [0.42, rgba(hex, 0.13)], [1, rgba(hex, 0)]]);
   const softSprite = (hex) => radialSprite('S' + hex, [[0, rgba(hex, 1)], [0.4, rgba(hex, 0.45)], [1, rgba(hex, 0)]]);
   const snowSprite = () => radialSprite('snow', [[0, 'rgba(255,255,255,1)'], [0.35, 'rgba(255,255,255,0.85)'], [1, 'rgba(255,255,255,0)']], 64);
+  const dotSprite = (hex) => radialSprite('D' + hex, [[0, 'rgba(255,255,255,1)'], [0.1, rgba(hex, 1)], [0.26, rgba(hex, 0.45)], [0.55, rgba(hex, 0.09)], [1, rgba(hex, 0)]], 64);
   const bokehSprite = (hex) => radialSprite('B' + hex, [[0, rgba(hex, 0.32)], [0.72, rgba(hex, 0.26)], [0.88, rgba(hex, 0.42)], [1, rgba(hex, 0)]]);
   function flareSprite() {
     return cached('flare', () => {
@@ -143,6 +148,29 @@
         x.fill();
         x.rotate(Math.PI / 2);
       }
+      return c;
+    });
+  }
+  // Blurred cone silhouette (drawn at 1120 x 1190 tree units: top 120 above the tip, 80 below the base).
+  function coneShadeSprite(hex) {
+    return cached('C' + hex, () => {
+      // Drawn tiny, then upscaled twice: bilinear smoothing gives soft edges
+      // in every browser (ctx.filter blur isn't available everywhere).
+      const Wd = 28, Ht = 30, small = makeCanvas(Wd, Ht), x = small.getContext('2d');
+      const k = Wd / 1120, tipY = 120 * k, baseY = (120 + 990) * k;
+      x.fillStyle = hex;
+      x.beginPath();
+      x.moveTo(Wd / 2, tipY);
+      x.lineTo(Wd / 2 + 400 * k, baseY);
+      x.quadraticCurveTo(Wd / 2, baseY + 40 * k, Wd / 2 - 400 * k, baseY);
+      x.closePath();
+      x.fill();
+      const mid = makeCanvas(Wd * 3, Ht * 3), mx = mid.getContext('2d');
+      mx.imageSmoothingQuality = 'high';
+      mx.drawImage(small, 0, 0, Wd * 3, Ht * 3);
+      const c = makeCanvas(Wd * 10, Ht * 10), cx = c.getContext('2d');
+      cx.imageSmoothingQuality = 'high';
+      cx.drawImage(mid, 0, 0, Wd * 10, Ht * 10);
       return c;
     });
   }
@@ -255,6 +283,72 @@
     return { tiers, lights, ornaments };
   }
 
+  // A 3D cone of glowing particles: body dots, two spiral light ribbons,
+  // twinkling bulbs, rising motes, a swirling base ring and a particle star.
+  // Units match the classic tree (1000 = tree height, base at y = 0).
+  function buildParticleTree(R) {
+    const base = 50, ht = 940, R0 = 430;
+    const coneR = (h) => R0 * Math.pow(Math.max(0, 1 - h), 1.08);
+    const pick = () => { const x = R(); return x < 0.5 ? 0 : x < 0.78 ? 1 : x < 0.92 ? 2 : 3; };
+
+    const body = [];
+    for (let i = 0; i < 1350; i++) {
+      const h = 1 - Math.sqrt(R()); // denser at the wide bottom, like the cone's surface
+      const inner = R() < 0.16;
+      body.push({
+        h, a: R() * TAU,
+        rr: inner ? 0.2 + R() * 0.65 : 0.9 + R() * 0.14,
+        sz: inner ? 0.75 + R() * 0.4 : 0.8 + Math.pow(R(), 3) * 1.5,
+        al: inner ? 0.5 : 0.65 + R() * 0.35,
+        c: pick(), sp: 1 + R() * 3, ph: R() * TAU,
+        d0: 0.8 + h * 1.6 + R() * 0.5, // assembles from the bottom up
+        spin: 2.4 + R() * 2.8, fr: 280 + R() * 560, dy: 140 + R() * 420,
+      });
+    }
+
+    const ribbon = [];
+    const turns = 4.5, per = 430;
+    for (let k = 0; k < 2; k++) {
+      for (let i = 0; i < per; i++) {
+        const u = i / (per - 1);
+        ribbon.push({ k, u, h: u * 0.965, a: u * TAU * turns + k * Math.PI + (R() - 0.5) * 0.04, rr: 1.07 + (R() - 0.5) * 0.04, jy: (R() - 0.5) * 9, sz: 0.85 + R() * 0.45 });
+      }
+    }
+
+    const lights = [];
+    for (let i = 0; i < 110; i++) {
+      const h = 0.03 + (1 - Math.sqrt(R())) * 0.9;
+      lights.push({ h, a: R() * TAU, rr: 1.0 + R() * 0.05, c: i, sp: 1.5 + R() * 3, ph: R() * TAU, on: 3.6 + h * 1.5 + R() * 0.12 });
+    }
+
+    const motes = [];
+    for (let i = 0; i < 70; i++) {
+      motes.push({ h: R() * 0.85, a: R() * TAU, per: 3 + R() * 4, ph: R(), rise: 160 + R() * 260, drift: (R() - 0.5) * 1.4, sz: 0.6 + R() * 0.8, c: Math.floor(R() * 3) });
+    }
+
+    const ring = [];
+    for (let i = 0; i < 170; i++) {
+      ring.push({ a: R() * TAU, rr: 1.02 + Math.pow(R(), 1.6) * 0.34, sz: 0.5 + R() * 0.7, sp: 1 + R() * 2, ph: R() * TAU, c: Math.floor(R() * 3) });
+    }
+
+    const star = [];
+    const SR = 64, sr = 27, V = [];
+    for (let i = 0; i < 10; i++) { const r = i % 2 ? sr : SR, a = -Math.PI / 2 + (i * Math.PI) / 5; V.push([Math.cos(a) * r, Math.sin(a) * r]); }
+    for (let i = 0; i < 10; i++) {
+      const [x1, y1] = V[i], [x2, y2] = V[(i + 1) % 10];
+      for (let j = 0; j < 9; j++) {
+        const f = j / 9, fa = R() * TAU, fd = 160 + R() * 260;
+        star.push({ x: x1 + (x2 - x1) * f, y: y1 + (y2 - y1) * f, fx: Math.cos(fa) * fd, fy: Math.sin(fa) * fd, ph: R() * TAU, inner: false });
+      }
+    }
+    for (let i = 0; i < 34; i++) {
+      const a = R() * TAU, r = Math.sqrt(R()) * sr * 0.95, fa = R() * TAU, fd = 160 + R() * 260;
+      star.push({ x: Math.cos(a) * r, y: Math.sin(a) * r, fx: Math.cos(fa) * fd, fy: Math.sin(fa) * fd, ph: R() * TAU, inner: true });
+    }
+
+    return { base, ht, R0, coneR, body, ribbon, lights, motes, ring, star, top: -(base + ht) };
+  }
+
   const worlds = new Map();
   function getWorld(W, H, key) {
     const k = W + 'x' + H + ':' + key;
@@ -324,6 +418,7 @@
     }
 
     w.tree = buildTree(R);
+    w.ptree = buildParticleTree(rng(1225)); // own seed so the classic scene is unchanged
 
     w.snow = [[], [], []];
     const layers = [
@@ -384,6 +479,14 @@
     g.ground.addColorStop(1, th.ground[1]);
     g.house = shade(th.hillMid[1], -0.55);
     g.roof = shade(th.ground[0], -0.04);
+    // moonlit night variant, so the glowing particle tree has a dark stage
+    g.midN = ctx.createLinearGradient(0, w.mid.base - w.mid.amp, 0, L.groundBase);
+    g.midN.addColorStop(0, shade(th.hillMid[0], -0.5));
+    g.midN.addColorStop(1, shade(th.hillMid[1], -0.35));
+    g.groundN = ctx.createLinearGradient(0, w.ground.base - w.ground.amp, 0, H);
+    g.groundN.addColorStop(0, shade(th.ground[1], -0.55));
+    g.groundN.addColorStop(1, shade(th.ground[1], -0.8));
+    g.roofN = shade(th.ground[1], -0.38);
     g.vignette = ctx.createRadialGradient(W / 2, H * 0.48, Math.min(W, H) * 0.32, W / 2, H / 2, Math.hypot(W, H) * 0.62);
     g.vignette.addColorStop(0, 'rgba(0,0,0,0)');
     g.vignette.addColorStop(1, 'rgba(0,0,0,0.55)');
@@ -514,12 +617,12 @@
     ctx.restore();
   }
 
-  function drawLandscape(ctx, w, t) {
+  function drawLandscape(ctx, w, t, night) {
     const g = w.g, s = w.s, { W, H, L } = w;
     ctx.fillStyle = g.far; ctx.fill(w.far.path);
     ctx.fillStyle = g.pine; ctx.fill(w.pines);
     ctx.fillStyle = g.mist; ctx.fillRect(0, L.horizon - H * 0.08, W, H * 0.12);
-    ctx.fillStyle = g.mid; ctx.fill(w.mid.path);
+    ctx.fillStyle = night ? g.midN : g.mid; ctx.fill(w.mid.path);
 
     // village
     for (const hs of w.houses) {
@@ -527,7 +630,7 @@
       if (hs.chim) { ctx.fillStyle = g.house; ctx.fillRect(x + hw * 0.18, y - h - hw * 0.42, hw * 0.13, hw * 0.3); }
       ctx.fillStyle = g.house;
       ctx.fillRect(x - hw / 2, y - h, hw, h + 4 * s);
-      ctx.fillStyle = g.roof;
+      ctx.fillStyle = night ? g.roofN : g.roof;
       ctx.beginPath();
       ctx.moveTo(x - hw * 0.64, y - h + 2 * s);
       ctx.lineTo(x, y - h - hw * 0.52);
@@ -546,7 +649,7 @@
       ctx.restore();
     }
 
-    ctx.fillStyle = g.ground; ctx.fill(w.ground.path);
+    ctx.fillStyle = night ? g.groundN : g.ground; ctx.fill(w.ground.path);
 
     // snow glints
     ctx.save();
@@ -770,6 +873,160 @@
         ctx.fillStyle = `rgba(20,14,0,${0.5 * (1 - ign)})`;
         star5(ctx, 66, 28);
         ctx.fill();
+      }
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function drawParticleTree(ctx, w, t, p) {
+    const T = w.ptree, th = w.th, pal = th.pt, g = w.g;
+    const rot = t * 0.42, tilt = 0.17, kp = 0.00025;
+    const build = smooth(1.0, 4.0, p);
+    const lightsOn = prog(p, 3.6, 5.2);
+    ctx.save();
+    ctx.translate(w.treeX, w.treeY);
+    ctx.scale(w.treeScale, w.treeScale);
+
+    // soft dark silhouette so the hills don't show through the glowing cone
+    const shadeA = smooth(2.3, 4.4, p);
+    if (shadeA > 0) {
+      ctx.globalAlpha = 0.62 * shadeA;
+      ctx.drawImage(coneShadeSprite(th.sky[0]), -560, T.top - 120, 1120, -T.top + 200);
+    }
+    ctx.globalCompositeOperation = 'lighter';
+
+    // ambient glow behind the tree and a pool of light on the snow
+    const glow = softSprite(pal.glow);
+    ctx.globalAlpha = 0.08 + 0.12 * build + 0.08 * lightsOn;
+    ctx.drawImage(glow, -760, -1080, 1520, 1180);
+    ctx.save();
+    ctx.scale(1, 0.17);
+    ctx.globalAlpha = 0.55 * build;
+    ctx.drawImage(glow, -760, -760, 1520, 1520);
+    ctx.restore();
+
+    // swirling ring of dust at the base
+    const ringA = smooth(1.0, 2.8, p);
+    if (ringA > 0) {
+      const spr = pal.body.map(dotSprite);
+      for (const q of T.ring) {
+        const ang = q.a + rot * 0.55, sn = Math.sin(ang);
+        const r = T.R0 * q.rr * (0.55 + 0.45 * ringA);
+        const x = Math.cos(ang) * r, z = sn * r, df = 0.5 + 0.5 * sn;
+        ctx.globalAlpha = ringA * (0.25 + 0.55 * df) * (0.6 + 0.4 * Math.sin(t * q.sp + q.ph));
+        const d = q.sz * 20 * (0.8 + 0.4 * df);
+        ctx.drawImage(spr[q.c], x * (1 + z * kp) - d / 2, -6 + z * tilt - d / 2, d, d);
+      }
+    }
+
+    // body: particles spiral in from a wide vortex and settle onto the cone
+    const bodySpr = pal.body.map(dotSprite);
+    for (const q of T.body) {
+      const pr = prog(p, q.d0, q.d0 + 1.3);
+      if (pr <= 0) continue;
+      const e = easeOutCubic(pr), ie = 1 - e;
+      const ang = q.a + rot - ie * q.spin, sn = Math.sin(ang);
+      const r = T.coneR(q.h) * q.rr * e + q.fr * ie;
+      const x = Math.cos(ang) * r, z = sn * r;
+      const y = -(T.base + q.h * T.ht) + ie * q.dy;
+      const df = 0.5 + 0.5 * sn;
+      const tw = 0.62 + 0.38 * Math.sin(t * q.sp + q.ph);
+      // in flight the particles burn a little brighter, like sparks being drawn in
+      ctx.globalAlpha = Math.min(1, Math.min(1, pr * 3) * q.al * tw * (0.22 + 0.78 * df) * (1 + 0.9 * ie));
+      const d = q.sz * 21 * (0.78 + 0.44 * df) * (1 + 0.5 * ie);
+      ctx.drawImage(bodySpr[q.c], x * (1 + z * kp) - d / 2, y + z * tilt - d / 2, d, d);
+    }
+
+    // two spiral ribbons draw themselves upward, then carry pulses of light
+    const hu = easeInOutSine(prog(p, 2.8, 4.6));
+    if (hu > 0) {
+      const rs = pal.ribbon.map(dotSprite);
+      for (const q of T.ribbon) {
+        if (q.u > hu) continue;
+        const ang = q.a + rot, sn = Math.sin(ang);
+        const r = T.coneR(q.h) * q.rr + 12;
+        const x = Math.cos(ang) * r, z = sn * r;
+        const y = -(T.base + q.h * T.ht) + q.jy;
+        const df = 0.5 + 0.5 * sn;
+        const flow = 0.3 + 0.7 * Math.pow(0.5 + 0.5 * Math.sin(q.u * TAU * 5 - t * 2.6 + q.k * Math.PI), 3);
+        const head = hu < 1 ? Math.exp(-(hu - q.u) * 70) : 0;
+        ctx.globalAlpha = Math.min(1, (0.18 + 0.82 * df) * flow + head);
+        const d = (q.sz * 19 + head * 46) * (0.75 + 0.5 * df);
+        ctx.drawImage(rs[q.k % rs.length], x * (1 + z * kp) - d / 2, y + z * tilt - d / 2, d, d);
+      }
+    }
+
+    // twinkling bulbs pop on from the bottom up
+    if (lightsOn > 0) {
+      for (const l of T.lights) {
+        const on = prog(p, l.on, l.on + 0.28);
+        if (on <= 0) continue;
+        const ang = l.a + rot, sn = Math.sin(ang);
+        const r = T.coneR(l.h) * l.rr;
+        const x = Math.cos(ang) * r, z = sn * r;
+        const y = -(T.base + l.h * T.ht);
+        const df = 0.5 + 0.5 * sn;
+        const pop = 1 + 1.3 * Math.sin(Math.PI * on) * (on < 1 ? 1 : 0);
+        const tw = 0.55 + 0.25 * Math.sin(t * l.sp + l.ph) + 0.2 * Math.sin(t * 3.1 - l.c * 0.55);
+        ctx.globalAlpha = Math.min(1, on * 1.5) * tw * (0.2 + 0.8 * df);
+        const d = 66 * pop * (0.7 + 0.5 * df);
+        ctx.drawImage(lightSprite(th.lights[l.c % th.lights.length]), x * (1 + z * kp) - d / 2, y + z * tilt - d / 2, d, d);
+      }
+    }
+
+    // motes drifting up and away
+    if (build > 0) {
+      const ms = [pal.body[2], pal.ribbon[0], pal.body[0]].map(dotSprite);
+      for (const m of T.motes) {
+        const cyc = (t / m.per + m.ph) % 1;
+        const ang = m.a + rot * 0.7 + cyc * m.drift, sn = Math.sin(ang);
+        const r = T.coneR(m.h) * 1.1 + 20 + cyc * 70;
+        const x = Math.cos(ang) * r, z = sn * r;
+        const y = -(T.base + m.h * T.ht) - cyc * m.rise;
+        ctx.globalAlpha = build * Math.sin(Math.PI * cyc) * (0.35 + 0.65 * (0.5 + 0.5 * sn));
+        const d = m.sz * 22;
+        ctx.drawImage(ms[m.c], x * (1 + z * kp) - d / 2, y + z * tilt - d / 2, d, d);
+      }
+    }
+
+    // particle star: gathers above the tip, then ignites with rays and a burst
+    const sa = prog(p, 3.9, 4.9);
+    if (sa > 0) {
+      const ign = prog(p, 5.0, 5.45);
+      ctx.save();
+      ctx.translate(0, T.top - 38);
+      if (ign > 0) {
+        ctx.save();
+        ctx.rotate(t * 0.12);
+        ctx.fillStyle = g.ray;
+        for (let r = 0; r < 12; r++) {
+          const len = 380 + 140 * Math.sin(t * 1.3 + r * 1.7);
+          ctx.globalAlpha = ign * (r % 2 ? 0.06 : 0.12);
+          ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(len, -9); ctx.lineTo(len, 9); ctx.closePath(); ctx.fill();
+          ctx.rotate(TAU / 12);
+        }
+        ctx.restore();
+        const b = prog(p, 5.0, 6.4);
+        if (b > 0 && b < 1) {
+          ctx.globalAlpha = (1 - b) * 0.8;
+          ctx.strokeStyle = th.accent;
+          ctx.lineWidth = 10 * (1 - b) + 1;
+          ctx.beginPath(); ctx.arc(0, 0, 60 + easeOutCubic(b) * 640, 0, TAU); ctx.stroke();
+        }
+      }
+      const core = 0.35 + 0.65 * ign;
+      ctx.globalAlpha = Math.min(1, sa * 2) * 0.85 * core;
+      const gd = 380 * (0.45 + 0.55 * ign) * (1 + 0.07 * Math.sin(t * 2.2));
+      ctx.drawImage(lightSprite(th.accent), -gd / 2, -gd / 2, gd, gd);
+      const e = easeOutCubic(sa);
+      const sx = Math.cos(Math.sin(t * 0.8) * 0.6); // gentle 3D sway
+      const sAcc = dotSprite(th.accent), sW = dotSprite('#ffffff');
+      for (const q of T.star) {
+        const x = lerp(q.fx, q.x, e) * sx, y = lerp(q.fy, q.y, e);
+        ctx.globalAlpha = Math.min(1, sa * 2) * (q.inner ? 0.55 : 1) * (0.5 + 0.5 * core) * (0.8 + 0.2 * Math.sin(t * 4 + q.ph));
+        const d = (q.inner ? 18 : 24) * (1 + 0.25 * ign);
+        ctx.drawImage(q.inner ? sAcc : sW, x - d / 2, y - d / 2, d, d);
       }
       ctx.restore();
     }
@@ -1205,8 +1462,10 @@
     if (w.th.aurora) drawAurora(ctx, w, t);
     if (w.th.moon && w.L.moon) drawMoon(ctx, w, t);
     drawShootingStar(ctx, w, p);
-    drawLandscape(ctx, w, t);
-    drawTree(ctx, w, t, p);
+    const particle = st.tree !== 'classic';
+    drawLandscape(ctx, w, t, particle);
+    if (particle) drawParticleTree(ctx, w, t, p);
+    else drawTree(ctx, w, t, p);
     ctx.restore();
 
     drawSnowLayer(ctx, w, t, 0);

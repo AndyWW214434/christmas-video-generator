@@ -7,6 +7,7 @@
   const FORMATS = { '16:9': [1920, 1080], '9:16': [1080, 1920], '1:1': [1080, 1080] };
   const MUSIC = ['jingle', 'wish', 'deck', 'none'];
   const DURATIONS = [12, 15, 20];
+  const TREES = ['particle', 'classic'];
   const MESSAGES = [
     'Wishing you a season filled with warm lights, cozy nights, and the people who make your heart feel at home. Thank you for being such a bright part of my year.',
     'May your days be merry, your cocoa extra warm, and your holidays wrapped in joy. Here\'s to laughter, love, and a sparkling new year ahead!',
@@ -19,7 +20,7 @@
   ];
   const DEFAULTS = {
     to: 'Emma', from: 'Alex', message: MESSAGES[0], signoff: 'With love,',
-    title: 'Merry Christmas', tagline: '& a Happy New Year', theme: 'midnight',
+    title: 'Merry Christmas', tagline: '& a Happy New Year', theme: 'midnight', tree: 'particle',
     format: '16:9', music: 'jingle', duration: 15,
   };
   const STORE_KEY = 'xmas-video-maker:v1';
@@ -36,6 +37,7 @@
     d.title = str(o.title, 40, d.title);
     d.tagline = str(o.tagline, 48, d.tagline);
     if (XmasScene.THEMES[o.theme]) d.theme = o.theme;
+    if (TREES.includes(o.tree)) d.tree = o.tree;
     if (FORMATS[o.format]) d.format = o.format;
     if (MUSIC.includes(o.music)) d.music = o.music;
     if (DURATIONS.includes(+o.duration)) d.duration = +o.duration;
@@ -363,6 +365,7 @@
 
     const radios = [
       ['#themes', 'theme', (v) => { state.theme = v; }],
+      ['#trees', 'tree', (v) => { state.tree = v; if (player.t < state.duration * 0.12 || player.t > state.duration * 0.8) { player.t = state.duration * 0.4; if (player.sound && player.playing) startMusicAt(player.t); } }],
       ['#formats', 'format', (v) => { state.format = v; applyFormat(); }],
       ['#musics', 'music', (v) => { state.music = v; if (player.sound && player.playing) startMusicAt(player.t); }],
       ['#durations', 'duration', (v) => {

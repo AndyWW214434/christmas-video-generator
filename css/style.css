@@ -159,6 +159,9 @@ input[type="text"]:focus, textarea:focus, select:focus {
 .seg button small { font-size: 10.5px; color: var(--faint); }
 .seg button[aria-checked="true"] { border-color: var(--gold); background: rgba(242, 205, 107, 0.1); color: var(--text); }
 .seg-small button { padding: 9px 6px; font-size: 13.5px; font-weight: 600; }
+.seg-two { grid-template-columns: repeat(2, 1fr); }
+.tree-ic { width: 24px; height: 24px; opacity: .85; }
+.seg button[aria-checked="true"] .tree-ic { color: var(--gold); opacity: 1; }
 .ar { display: block; border: 1.6px solid currentColor; border-radius: 3px; opacity: .85; }
 .ar-169 { width: 30px; height: 17px; }
 .ar-916 { width: 13px; height: 23px; }
